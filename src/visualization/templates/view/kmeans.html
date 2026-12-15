@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据预测及分析</title>
+    <link rel="stylesheet" href="/css/kmeans.css">
+</head>
+
+<body>
+<header>
+    <h1 class="title">数据预测及分析</h1>
+    <div class="btn">
+        <div class="manu">
+            <a class="analyse" href="/analPred#analyse">数据分析</a>
+            <a class="predect" href="/analPred#predect">数据预测</a>
+            <a class="cluster selected">城市聚类</a>
+        </div>
+        <a href="/chinaMap">返回</a>
+    </div>
+</header>
+
+<div class="bg">
+    <div class="small">全国342城市聚类分析（K-Means）</div>
+    <div id="loading" class="loading">数据加载中…</div>
+    <div id="error" class="error hidden"></div>
+
+    <section class="mainbox">
+        <div class="column">
+            <div class="panel">
+                <h3>聚类效果评估（k = 2 ~ 8）</h3>
+                <div id="evalChart" class="chart"></div>
+            </div>
+            <div class="panel">
+                <h3>城市聚类散点图（AQI × PM2.5，2022–2025 年均值）</h3>
+                <div id="scatterChart" class="chart"></div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="panel">
+                <h3>两簇污染物均值对比（2022–2025 年均值）</h3>
+                <div id="profileChart" class="chart"></div>
+            </div>
+            <div class="panel">
+                <h3>簇占比与高污染城市 Top10</h3>
+                <div class="split">
+                    <div id="pieChart" class="chart"></div>
+                    <div id="topChart" class="chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+<script src="/js/flexible.js"></script>
+<script src="/js/echarts.min.js"></script>
+<script src="/js/jquery-3.7.1.js"></script>
+<script src="/js/kmeans.js"></script>
+</html>

@@ -1,0 +1,159 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+body {
+  background: url(/images/bg.png) no-repeat top center;
+  background-size: cover;
+  background-color: #050b16;
+  min-height: 100vh;
+  line-height: 1.15;
+}
+header {
+  position: relative;
+  /* 与 .bg 内容画布同宽并居中，标题/右上角导航与面板左右边缘对齐 */
+  width: 22rem;
+  margin: 0 auto;
+}
+header .title {
+  margin-top: 0.2rem;
+  color: white;
+  text-align: center;
+  font-size: 34px;
+}
+header .btn {
+  top: 0.3rem;
+  position: absolute;
+  z-index: 1;
+  /* header 现在与面板同宽，1rem 内边距让导航贴合面板右边缘 */
+  right: 1rem;
+  font-size: 20px;
+  display: flex;
+}
+header .btn a {
+  color: #596da2;
+  display: block;
+  padding: 0 0.1875rem;
+  height: 0.5375rem;
+  text-align: center;
+  margin-right: 0.4rem;
+  cursor: pointer;
+  line-height: 0.525rem;
+  font-weight: 700;
+}
+header .btn a:hover {
+  color: #fff;
+}
+header .btn .manu {
+  display: flex;
+}
+header .btn .selected {
+  color: #fff;
+}
+.bg {
+  top: 1.1rem;
+  /* 画布宽 22rem，居中于视口；宽屏下左右留白均衡，不再贴左 */
+  left: calc(50% - 11rem);
+  position: absolute;
+  width: 22rem;
+  height: 12rem;
+  border: 1px solid rgba(14, 253, 255, 0.4);
+  box-shadow: inset 0 0 30px #07417a;
+}
+.small {
+  position: absolute;
+  color: #fff;
+  top: 0.2rem;
+  left: 0.2rem;
+  font-size: 20px;
+  font-weight: 700;
+}
+.loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #02a6b5;
+  font-size: 22px;
+}
+.error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff6b6b;
+  font-size: 18px;
+  text-align: center;
+}
+.hidden {
+  display: none;
+}
+.mainbox {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0.3rem 0.2rem 0.3rem;
+}
+.mainbox .column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 10.6rem;
+  height: 10.9rem;
+}
+.panel {
+  position: relative;
+  width: 100%;
+  height: 5.3rem;
+  border: 1px solid rgba(14, 253, 255, 0.3);
+  background: rgba(12, 16, 54, 0.55);
+  padding: 0.05rem 0.1rem 0 0.1rem;
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #0efdff;
+  border-left: 2px solid #0efdff;
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #0efdff;
+  border-right: 2px solid #0efdff;
+}
+.panel h3 {
+  height: 0.4rem;
+  line-height: 0.4rem;
+  font-size: 18px;
+  font-weight: 100;
+  color: #fff;
+  text-align: left;
+  text-indent: 0.3rem;
+}
+.panel .chart {
+  width: 100%;
+  height: 4.85rem;
+}
+.split {
+  display: flex;
+  width: 100%;
+  height: 4.85rem;
+}
+.split .chart {
+  width: 50%;
+  height: 100%;
+}

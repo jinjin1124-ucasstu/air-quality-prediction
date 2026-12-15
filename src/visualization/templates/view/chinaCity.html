@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+    <meta name="renderer" content="webkit">
+    <link rel="stylesheet" type="text/css" href="http://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <link rel="stylesheet" href="/css/chinaCity.css" />
+</head>
+
+<body>
+    <!--头部-->
+    <div class="header">
+        {{ parameter.city_name }}
+        <a href="#" class="a-access">
+            <button class="button type1" onclick="javascript:location.href='/chinaMap';">
+                返回
+            </button>
+        </a>
+    </div>
+    <!--主体-->
+    <div class="main clearfix">
+        <div class="main-left">
+            <div class="border-container">
+                <div class="name-title">
+                    大气污染物检测图
+                    <span class="range-tip">{{ data_date }} 六项污染物均值</span>
+                </div>
+                <div id="radar"></div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+            <div class="border-container">
+                <div class="name-title">
+                    空气质量评价指标
+                </div>
+                <div class="table">
+                    <div class="col">
+                        <li class="anum">指数</li>
+                        <li class="clas">指数类别</li>
+                        <li class="effect">对健康影响情况</li>
+                    </div>
+                    <div class="rows">
+                        <ul>
+                            <li class="anum">0～50</li>
+                            <li class="clas" style="background-color:#0f9918;">优</li>
+                            <li class="effect">空气质量令人满意，基本无空气污染</li>
+                        </ul>
+                        <ul>
+                            <li class="anum">51～100</li>
+                            <li class="clas" style="background-color: #a7b324;">良</li>
+                            <li class="effect">空气质量可接受，但某些污染物可能对极少数异常敏感人群健康有较弱影响</li>
+                        </ul>
+                        <ul>
+                            <li class="anum">101～150</li>
+                            <li class="clas" style="background-color: #be7923;">轻度污染</li>
+                            <li class="effect">易感人群症状有轻度加剧，健康人群出现刺激症状</li>
+                        </ul>
+                        <ul>
+                            <li class="anum">151～200</li>
+                            <li class="clas" style="background-color: #ad1315;">中度污染</li>
+                            <li class="effect">进一步加剧易感人群症状，可能对健康人群心脏、呼吸系统有影响</li>
+                        </ul>
+                        <ul>
+                            <li class="anum">201～300</li>
+                            <li class="clas" style="background-color: #8a0041;">重度污染</li>
+                            <li class="effect">心脏病和肺病患者症状加剧，运动耐受力降低，健康人群普遍出现症状</li>
+                        </ul>
+                        <ul>
+                            <li class="anum">＞300</li>
+                            <li class="clas" style="background-color: #60021d;">严重污染</li>
+                            <li class="effect">健康人群运动耐受力降低，有明显强烈症状，提前出现某些疾病</li>
+                        </ul>
+                    </div>
+                </div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+        </div>
+        <div class="main-middle">
+            <div class="border-container">
+                <div id="mapadd"></div>
+                <div class="number-show">
+                    <ul>
+                        <li>
+                            <span class="span-name">统计城市数</span>
+                        </li>
+                        <li>
+                            <span class="span-number-show">{{ parameter.radarPie.info.num }}</span>
+                        </li>
+                        <li>
+                            <span class="span-name">平均AQI</span>
+                        </li>
+                        <li>
+                            <span class="span-number-show">{{ parameter.radarPie.info.avg }}</span>
+                        </li>
+                        <li>
+                            <span class="span-name">省份排名</span>
+                        </li>
+                        <li>
+                            <span class="span-number-show">{{ parameter.radarPie.info.rank }}/31</span>
+                        </li>
+                        <li>
+                            <span class="span-name">统计日期</span>
+                        </li>
+                        <li>
+                            <span class="span-number-show" style="font-size:16px;">{{ data_date }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+            <div class="border-container">
+                <div style="width:100%;border-bottom: 1px solid #2c768a;">
+                    <div class="name-title">
+                        {{ parameter.city_name }}省AQI和全国AQI
+                        <span class="range-tip">{{ hist_start }} ~ {{ data_date }} 年均值</span>
+                    </div>
+                    <div id="courserate"></div>
+                </div>
+                <div class="name-title">
+                    该省历年AQI
+                    <span class="range-tip">各年年均值 · 末年截至 {{ data_date }}</span>
+                </div>
+                <div id="changedetail"></div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+        </div>
+        <div class="main-right">
+            <div class="border-container box">
+                <div class="name-title">
+                    该省城市AQI排名
+                    <span class="range-tip">{{ data_date }}</span>
+                </div>
+                <div class="wraptit">
+                <span>城市</span><span>AQI</span><span>主要污染物</span><span>排名</span>
+              </div>
+              <div class="wrap">
+                <ul>
+                    {% for item in parameter.dataList %}
+                  <li>
+                    <p><span>{{ item.place }}</span><span>{{ item.aqi }}</span><span>{{ item.pollutant if item.pollutant and item.pollutant not in ['—', '-', '无'] else '无' }}</span><span>{{ item.rank }}</span></p>
+                  </li>
+                    {% endfor %}
+                </ul>
+              </div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+            <div class="border-container">
+                <div class="name-title">
+                    主要污染物分布
+                    <span class="range-tip">{{ data_date }}</span>
+                </div>
+                <div id="juniorservice"></div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+            <div class="border-container">
+                <div class="name-title">
+                    省份污染程度分布
+                    <span class="range-tip">{{ data_date }}</span>
+                </div>
+                <div id="professionrate"></div>
+                <span class="top-left border-span"></span>
+                <span class="top-right border-span"></span>
+                <span class="bottom-left border-span"></span>
+                <span class="bottom-right border-span"></span>
+            </div>
+        </div>
+    </div>
+    <input id="params" value="{{ parameter.jsonData }}" hidden="hidden">
+    <input id="radarPie" value="{{ parameter.radarPie }}" hidden="hidden">
+    <input id="line" value="{{ parameter.line | tojson | forceescape }}" hidden="hidden">
+</body>
+<script src="/js/jquery-3.7.1.js"></script>
+<script src="/js/echarts.min.js"></script>
+<script src="/province/{{ parameter.city_pinyin }}"></script>
+<script src="/js/chinaCity.js"></script>
+</html>

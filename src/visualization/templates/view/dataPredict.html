@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/dataPredict.css">
+    <title>Document</title>
+</head>
+
+<body>
+<header>
+    <h1 class="title">数据预测及分析</h1>
+    <div class="btn">
+        <div class="manu">
+            <a class="analyse selected">数据分析</a>
+            <a class="predect">数据预测</a>
+            <a class="cluster" href="/kmeans">城市聚类</a>
+        </div>
+        <a href="/chinaMap">返回</a>
+    </div>
+</header>
+<div class="bg">
+    <section class="mainbox">
+        <div class="anal box">
+            <!-- 污染物加权统计表：四年总体 + 逐年（报告 5.3.4，stat_pollutant_summary） -->
+            <div class="stat-panel">
+                <div class="stat-head">
+                    <h3>六项污染物 + AQI 加权均值
+                        <small>2022—2025</small>
+                    </h3>
+                    <div class="view-switch">
+                        <button type="button" class="vs-btn active" data-view="chart">图表</button>
+                        <button type="button" class="vs-btn" data-view="table">明细表</button>
+                    </div>
+                </div>
+
+                <!-- 默认视图：图表化呈现 -->
+                <div class="stat-view" id="viewChart">
+                    <div class="kpi-row" id="pollutantKpi"></div>
+                    <div class="chart-row main">
+                        <div class="chart-title">逐年相对四年总体
+                            <small>指数：四年总体 = 100，悬浮查看真实值</small>
+                        </div>
+                        <div class="chart" id="pollutantChart"></div>
+                    </div>
+                    <div class="chart-row sub">
+                        <div class="chart-title">与二级日均限值比
+                            <small>报告 5.3.4 · 仅 4 项有口径 · 相对比较，非超标倍数</small>
+                        </div>
+                        <div class="chart" id="limitChart"></div>
+                    </div>
+                </div>
+
+                <!-- 切换视图：保留原统计表，答辩时可查精确数值 -->
+                <div class="stat-view" id="viewTable" style="display:none">
+                    <div class="tb">
+                        <table>
+                            <thead><tr class="tb_title" id="pollutantHead"></tr></thead>
+                            <tbody id="pollutantBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="stat-foot" id="pollutantFoot"></div>
+            </div>
+            <div class="stat-intro">
+                <h3>数据说明</h3>
+                <ul id="pollutantNotes"></ul>
+            </div>
+        </div>
+        <div class="pred box">
+            <div class="box_bottom">
+                <div class="echart">
+                    <div style="text-align:right; padding:8px 18px 0 0;">
+                        <select id="predCity"
+                                style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:2px 8px; font-size:12px; outline:none; margin-right:6px; max-width:140px;">
+                            <option value="沈阳" style="color:#333;">沈阳</option>
+                        </select>
+                        <select id="predTarget"
+                                style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:2px 8px; font-size:12px; outline:none;">
+                            <option value="AQI" style="color:#333;">月均 AQI</option>
+                        </select>
+                    </div>
+                    <div class="aqiChart chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+<script src="/js/flexible.js"></script>
+<script src="/js/echarts.min.js"></script>
+<script src="/js/china.js"></script>
+<script src="/js/jquery-3.7.1.js"></script>
+<script src="/js/dataPredict.js"></script>
+<script src="/js/pollutantSummary.js"></script>
+<script>
+    $(".mainbox").children().slice(1).hide();
+    $(".manu a").click(function () {
+        var $this = $(this);
+        $(".mainbox").children().hide();
+        $(".manu").children().removeClass("selected");
+        $this.addClass("selected");
+        if ($this.hasClass("predect")) {
+            $(".pred").show();
+        } else if ($this.hasClass("analyse")) {
+            $(".anal").show();
+        }
+        // 切回数据分析时，让 ECharts 按新的容器尺寸重绘
+        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 60);
+    });
+    // 从城市聚类页跳转过来时按 hash 自动切换（/analPred#analyse 或 /analPred#predect）
+    let hash = window.location.hash;
+    if (hash === "#predect") {
+        $(".manu .predect").trigger("click");
+    }
+</script>
+
+</html>

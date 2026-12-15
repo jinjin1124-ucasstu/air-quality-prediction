@@ -1,0 +1,31 @@
+===== R7b 页面验证 开始 2026-12-06 14:30:53 =====
+--- 1) 启动 Flask ---
+  健康检查: 200
+
+--- 2) 9 个接口 ---
+接口                             状态 耗时ms     字节
+/api/health                        200          13        138
+/api/dashboard/overview            200        1921       1485
+/api/dashboard/trend               200         191       1073
+/api/dashboard/provinces           200           2       8032
+/api/dashboard/cities              200          87       3072
+/api/dashboard/city/北京         200          23       1459
+/api/kmeans/eval                   200          10        828
+/api/kmeans/profile                200          10       1640
+/api/prediction/eval               200          33       1775
+
+--- 3) 7 个页面 ---
+/                      200           7       5665
+/dashboard             200           8       9696
+/chinaMap              200          20      17909
+/chinaCity/北京      200         766      10144
+/cityCompare           200          10       7386
+/analPred              200           9       5083
+/kmeans                200           8       2006
+/today                 200         693      19900
+
+--- 4) 数据抽查（页面依赖的关键值） ---
+{"code":0,"data":{"best_k":2,"best_silhouette":0.4932924784871625,"best_wssse":1530.9817885400116,"note":"\u8f6e\u5ed3\u7cfb\u6570\u8d8a\u5927\u8d8a\u597d\uff0cWSSSE \u8d8a\u5c0f\u8d8a\u597d\uff1b\u672c\u9879\u76ee\u6309\u8f6e\u5ed3\u7cfb\u6570\u9009\u5b9a k","rows":[{"k":2,"silhouette":0.4932924784871625,"wssse":1530.9817885400116},{"k":3,"silhouette":0.3450680011365735,"wssse":1343.982973173747},{"k":4,"silhouette":0.301859296388832,"wssse":1174.4553558584748},{"k":5,"silhouette":0.2983356711325416,"wssse":1032.8867947635838},{"k":6,"silhouette":0.2529663481649348,"wssse":979.5974513801526},{"k":7,"silhouette":0.2961024119140969,"wssse":899.7857523319858},{"k":8,"silhouette":0.27510998605159587,"wssse":854.7881545072628}]},"message":"ok","meta":{"cached":true,"elapsed_ms":0.0,"server_time":"2026-12-06T14:30:59"}}
+
+{"code":0,"data":{"agg":"day","city":"\u5317\u4eac","eval":[{"mae":12.37662145587186,"model_name":"baseline_lag1","params":null,"r2":0.574730550644815,"rmse":17.927835664936392,"selected":false,"stage":"test","test_rows":null,"train_rows":null},{"mae":9.515589629658283,"model_name":"random_forest","params":null,"r2":0.7274116797288952,"rmse":14.35322166308738,"selected":true,"stage":"test","test_r
+===== R7b 结束 2026-12-06 14:30:59 =====

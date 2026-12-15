@@ -1,0 +1,465 @@
+
+############ 开始 02_monthly_trend_analysis.py  2026-11-19 20:32:34 ############
+2026-11-19 20:32:35,682 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-11-19 20:32:35,683 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-11-19 20:32:36,102 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                        (0 + 24) / 24]                                                                                ======================================================================
+全国 AQI 月度变化趋势分析
+分析范围：2022—2025 年
+======================================================================
+
+[1/5] Spark 会话创建成功
+Spark 版本： 3.2.1
+Spark SQL 时区： UTC
+
+[2/5] 读取 HDFS DWS 数据
+
+[3/5] 筛选 AQI 数据
+
+[4/5] 计算全国月度 AQI
+生成的月份数量： 48
+
+[5/5] 保存月度趋势分析结果
+
+======================================================================
+2022—2025 年全国 AQI 月度变化结果
+======================================================================
++----+-----+----------+-------+------------------+------------------+-------------+----------+
+|year|month|year_month|avg_aqi|min_city_month_aqi|max_city_month_aqi|total_records|city_count|
++----+-----+----------+-------+------------------+------------------+-------------+----------+
+|2022|01   |2022-01   |78.925 |23.687            |246.118           |253704       |341       |
+|2022|02   |2022-02   |58.094 |20.938            |249.95            |229824       |342       |
+|2022|03   |2022-03   |65.436 |24.612            |345.379           |254448       |342       |
+|2022|04   |2022-04   |57.245 |25.393            |216.14            |246240       |342       |
+|2022|05   |2022-05   |47.676 |20.536            |227.293           |254448       |342       |
+|2022|06   |2022-06   |40.428 |16.452            |168.041           |246240       |342       |
+|2022|07   |2022-07   |38.131 |15.226            |320.962           |254448       |342       |
+|2022|08   |2022-08   |35.517 |14.028            |196.635           |254448       |342       |
+|2022|09   |2022-09   |47.19  |14.76             |172.46            |246240       |342       |
+|2022|10   |2022-10   |49.215 |16.636            |169.55            |254448       |342       |
+|2022|11   |2022-11   |56.748 |20.908            |125.561           |246240       |342       |
+|2022|12   |2022-12   |72.52  |20.742            |288.3             |254448       |342       |
+|2023|01   |2023-01   |85.031 |24.528            |228.747           |254448       |342       |
+|2023|02   |2023-02   |70.847 |25.137            |190.603           |229824       |342       |
+|2023|03   |2023-03   |75.405 |22.533            |229.766           |254448       |342       |
+|2023|04   |2023-04   |75.409 |26.655            |298.722           |246240       |342       |
+|2023|05   |2023-05   |50.546 |25.341            |198.175           |254448       |342       |
+|2023|06   |2023-06   |42.67  |19.96             |199.126           |246240       |342       |
+|2023|07   |2023-07   |36.834 |14.435            |184.269           |254448       |342       |
+|2023|08   |2023-08   |37.364 |13.467            |226.554           |254448       |342       |
+|2023|09   |2023-09   |39.379 |16.951            |187.944           |246240       |342       |
+|2023|10   |2023-10   |48.719 |17.665            |115.159           |254448       |342       |
+|2023|11   |2023-11   |58.626 |19.983            |161.287           |246240       |342       |
+|2023|12   |2023-12   |72.762 |21.216            |283.542           |252216       |339       |
+|2024|01   |2024-01   |73.987 |21.277            |173.595           |254448       |342       |
+|2024|02   |2024-02   |71.794 |21.278            |277.313           |238032       |342       |
+|2024|03   |2024-03   |64.751 |23.989            |219.455           |254448       |342       |
+|2024|04   |2024-04   |58.553 |25.408            |259.402           |246240       |342       |
+|2024|05   |2024-05   |51.474 |22.177            |234.45            |254448       |342       |
+|2024|06   |2024-06   |41.986 |16.12             |167.319           |246240       |342       |
+|2024|07   |2024-07   |35.328 |12.642            |188.399           |254448       |342       |
+|2024|08   |2024-08   |37.77  |17.755            |288.495           |254448       |342       |
+|2024|09   |2024-09   |38.699 |17.696            |203.18            |246240       |342       |
+|2024|10   |2024-10   |49.297 |17.417            |125.788           |254448       |342       |
+|2024|11   |2024-11   |53.448 |19.322            |131.407           |246240       |342       |
+|2024|12   |2024-12   |64.996 |22.776            |144.954           |254448       |342       |
+|2025|01   |2025-01   |78.652 |24.77             |225.577           |252216       |339       |
+|2025|02   |2025-02   |61.645 |19.675            |234.563           |227808       |339       |
+|2025|03   |2025-03   |64.653 |25.692            |239.483           |252216       |339       |
+|2025|04   |2025-04   |68.213 |27.156            |279.821           |244080       |339       |
+|2025|05   |2025-05   |54.349 |18.873            |327.533           |252216       |339       |
+|2025|06   |2025-06   |38.711 |16.698            |229.238           |244080       |339       |
+|2025|07   |2025-07   |33.808 |16.416            |242.722           |252216       |339       |
+|2025|08   |2025-08   |32.202 |14.22             |199.28            |252216       |339       |
+|2025|09   |2025-09   |36.291 |14.242            |267.078           |244080       |339       |
+|2025|10   |2025-10   |41.967 |16.647            |161.373           |252216       |339       |
+|2025|11   |2025-11   |60.879 |18.702            |176.603           |244080       |339       |
+|2025|12   |2025-12   |68.552 |22.23             |135.271           |252216       |339       |
++----+-----+----------+-------+------------------+------------------+-------------+----------+
+
+
+各年度平均 AQI：
++----+-----------------------------+------------------+-------------------+
+|year|annual_average_of_monthly_aqi|lowest_monthly_aqi|highest_monthly_aqi|
++----+-----------------------------+------------------+-------------------+
+|2022|53.927                       |35.517            |78.925             |
+|2023|57.799                       |36.834            |85.031             |
+|2024|53.507                       |35.328            |73.987             |
+|2025|53.327                       |32.202            |78.652             |
++----+-----------------------------+------------------+-------------------+
+
+
+结果保存位置：
+Parquet： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_monthly_trend_parquet
+CSV： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_monthly_trend_csv
+
+全国 AQI 月度变化趋势分析完成！
+############ 结束 02_monthly_trend_analysis.py  返回码=0  用时 12 秒 ############
+
+############ 开始 03_seasonal_analysis.py  2026-11-19 20:32:46 ############
+2026-11-19 20:32:47,116 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-11-19 20:32:47,117 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-11-19 20:32:47,639 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                        (0 + 24) / 24]                                                                                ===========================================================================
+全国 AQI 跨年季节变化分析
+分析年度：2022—2025
+===========================================================================
+
+[1/6] Spark 会话创建成功
+Spark 版本： 3.2.1
+Spark SQL 时区： UTC
+
+[2/6] 读取 HDFS DWS 数据
+
+[3/6] 筛选 AQI 指标及所需年份
+
+[4/6] 按跨年规则划分四季
+
+[5/6] 计算年度季节 AQI
+
+各年度四季 AQI 统计结果：
++----+-----------+------+-------+------------------+------------------+-------------+----------+------------+
+|year|season_code|season|avg_aqi|min_city_month_aqi|max_city_month_aqi|total_records|city_count|months_count|
++----+-----------+------+-------+------------------+------------------+-------------+----------+------------+
+|2022|1          |春季  |56.781 |0.0               |500.0             |755136       |342       |3           |
+|2022|2          |夏季  |37.999 |1.0               |500.0             |755136       |342       |3           |
+|2022|3          |秋季  |51.031 |3.0               |500.0             |746928       |342       |3           |
+|2022|4          |冬季  |69.024 |1.0               |500.0             |483528       |342       |2           |
+|2023|1          |春季  |67.03  |1.0               |500.0             |755136       |342       |3           |
+|2023|2          |夏季  |38.916 |1.0               |500.0             |755136       |342       |3           |
+|2023|3          |秋季  |48.906 |0.0               |500.0             |746928       |342       |3           |
+|2023|4          |冬季  |76.309 |1.0               |500.0             |738720       |342       |3           |
+|2024|1          |春季  |58.256 |2.0               |500.0             |755136       |342       |3           |
+|2024|2          |夏季  |38.322 |3.0               |500.0             |755136       |342       |3           |
+|2024|3          |秋季  |47.172 |1.0               |500.0             |746928       |342       |3           |
+|2024|4          |冬季  |72.871 |2.0               |500.0             |744696       |342       |3           |
+|2025|1          |春季  |62.342 |3.0               |500.0             |748512       |339       |3           |
+|2025|2          |夏季  |34.865 |2.0               |500.0             |748512       |339       |3           |
+|2025|3          |秋季  |46.33  |2.0               |500.0             |740376       |339       |3           |
+|2025|4          |冬季  |68.646 |1.0               |500.0             |734472       |342       |3           |
++----+-----------+------+-------+------------------+------------------+-------------+----------+------------+
+
+
+四年各季节 AQI 对比：
++-----------+------+------------------------+---------------+----------------+
+|season_code|season|four_year_season_average|lowest_year_aqi|highest_year_aqi|
++-----------+------+------------------------+---------------+----------------+
+|1          |春季  |61.102                  |56.781         |67.03           |
+|2          |夏季  |37.526                  |34.865         |38.916          |
+|3          |秋季  |48.36                   |46.33          |51.031          |
+|4          |冬季  |71.713                  |68.646         |76.309          |
++-----------+------+------------------------+---------------+----------------+
+
+
+[6/6] 保存分析结果
+
+结果保存位置：
+年度季节 Parquet： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_seasonal_analysis_parquet
+年度季节 CSV： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_seasonal_analysis_csv
+四年对比 Parquet： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_seasonal_four_year_parquet
+四年对比 CSV： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/trend/aqi_seasonal_four_year_csv
+
+===========================================================================
+全国 AQI 跨年季节变化分析完成！
+===========================================================================
+############ 结束 03_seasonal_analysis.py  返回码=0  用时 14 秒 ############
+
+############ 开始 04_pollutant_statistics.py  2026-11-19 20:33:00 ############
+2026-11-19 20:33:01,538 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-11-19 20:33:01,539 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-11-19 20:33:02,046 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 1:>                                                        (0 + 24) / 24][Stage 1:>                (0 + 24) / 24][Stage 2:>                 (0 + 8) / 24][Stage 2:===================>                                     (8 + 16) / 24]                                                                                ================================================================================
+全国主要污染物统计分析
+================================================================================
+
+[1/5] 读取 Hive DWS 数据
+分析年份： ['2022', '2023', '2024', '2025']
+
+[2/5] 准备加权统计字段
+
+[3/5] 计算四年总体统计
+
+[4/5] 计算逐年统计
+
+========== 全国主要污染物统计结果 ==========
++--------+---------+---------+----------+----------------+-------------+------------+---------+---------+------------+-------------+-------------+--------------------+--------------------+
+|scope   |year     |indicator|city_count|city_month_count|total_records|weighted_avg|min_value|max_value|stddev_value|imputed_count|suspect_count|imputed_rate_percent|suspect_rate_percent|
++--------+---------+---------+----------+----------------+-------------+------------+---------+---------+------------+-------------+-------------+--------------------+--------------------+
+|四年总体|2022-2025|AQI      |342       |16380           |1.1965608E7  |54.5872     |0.0      |500.0    |45.2634     |142195       |0            |1.1884              |0.0                 |
+|年度统计|2022     |AQI      |342       |4104            |2995920.0    |53.9119     |0.0      |500.0    |42.3669     |13177        |0            |0.4398              |0.0                 |
+|年度统计|2023     |AQI      |342       |4104            |2995920.0    |57.6794     |0.0      |500.0    |50.5156     |15439        |0            |0.5153              |0.0                 |
+|年度统计|2024     |AQI      |342       |4104            |3004128.0    |53.4653     |1.0      |500.0    |42.457      |31005        |0            |1.0321              |0.0                 |
+|年度统计|2025     |AQI      |339       |4068            |2969640.0    |53.2836     |1.0      |500.0    |45.092      |82574        |0            |2.7806              |0.0                 |
+|四年总体|2022-2025|CO       |342       |16380           |1.1965608E7  |0.6219      |0.1      |28.4     |0.3147      |151343       |0            |1.2648              |0.0                 |
+|年度统计|2022     |CO       |342       |4104            |2995920.0    |0.6429      |0.1      |10.18    |0.3372      |14824        |0            |0.4948              |0.0                 |
+|年度统计|2023     |CO       |342       |4104            |2995920.0    |0.633       |0.1      |12.2     |0.3275      |17056        |0            |0.5693              |0.0                 |
+|年度统计|2024     |CO       |342       |4104            |3004128.0    |0.6185      |0.1      |10.3     |0.2962      |33720        |0            |1.1225              |0.0                 |
+|年度统计|2025     |CO       |339       |4068            |2969640.0    |0.5932      |0.1      |28.4     |0.2933      |85743        |0            |2.8873              |0.0                 |
+|四年总体|2022-2025|CO_24h   |342       |16380           |1.1965608E7  |0.621       |0.1      |6.03     |0.2661      |138179       |0            |1.1548              |0.0                 |
+|年度统计|2022     |CO_24h   |342       |4104            |2995920.0    |0.6419      |0.1      |5.57     |0.2881      |12835        |0            |0.4284              |0.0                 |
+|年度统计|2023     |CO_24h   |342       |4104            |2995920.0    |0.6323      |0.1      |6.03     |0.2764      |14071        |0            |0.4697              |0.0                 |
+|年度统计|2024     |CO_24h   |342       |4104            |3004128.0    |0.6176      |0.1      |3.8      |0.2499      |29611        |0            |0.9857              |0.0                 |
+|年度统计|2025     |CO_24h   |339       |4068            |2969640.0    |0.592       |0.1      |4.2      |0.2447      |81662        |0            |2.7499              |0.0                 |
+|四年总体|2022-2025|NO2      |342       |16380           |1.1965608E7  |20.6898     |1.0      |1028.0   |15.7392     |148200       |0            |1.2385              |0.0                 |
+|年度统计|2022     |NO2      |342       |4104            |2995920.0    |21.2996     |1.0      |598.0    |15.8063     |14134        |0            |0.4718              |0.0                 |
+|年度统计|2023     |NO2      |342       |4104            |2995920.0    |22.0178     |1.0      |1028.0   |16.8138     |16733        |0            |0.5585              |0.0                 |
+|年度统计|2024     |NO2      |342       |4104            |3004128.0    |20.2578     |1.0      |279.0    |15.1293     |32313        |0            |1.0756              |0.0                 |
+|年度统计|2025     |NO2      |339       |4068            |2969640.0    |19.172      |1.0      |266.0    |14.9897     |85020        |0            |2.863               |0.0                 |
+|四年总体|2022-2025|NO2_24h  |342       |16380           |1.1965608E7  |20.7246     |1.0      |239.0    |12.6683     |137891       |0            |1.1524              |0.0                 |
+|年度统计|2022     |NO2_24h  |342       |4104            |2995920.0    |21.3368     |1.0      |131.0    |12.6264     |12769        |0            |0.4262              |0.0                 |
+|年度统计|2023     |NO2_24h  |342       |4104            |2995920.0    |22.066      |1.0      |166.0    |13.5486     |14051        |0            |0.469               |0.0                 |
+|年度统计|2024     |NO2_24h  |342       |4104            |3004128.0    |20.2782     |1.0      |239.0    |12.1714     |29492        |0            |0.9817              |0.0                 |
+|年度统计|2025     |NO2_24h  |339       |4068            |2969640.0    |19.2052     |1.0      |120.0    |12.0853     |81579        |0            |2.7471              |0.0                 |
+|四年总体|2022-2025|O3       |342       |16380           |1.1965608E7  |66.1921     |1.0      |532.0    |39.671      |149812       |0            |1.252               |0.0                 |
+|年度统计|2022     |O3       |342       |4104            |2995920.0    |65.7145     |1.0      |532.0    |40.4849     |14399        |0            |0.4806              |0.0                 |
+|年度统计|2023     |O3       |342       |4104            |2995920.0    |66.3365     |1.0      |362.0    |40.1965     |16963        |0            |0.5662              |0.0                 |
+|年度统计|2024     |O3       |342       |4104            |3004128.0    |67.4313     |1.0      |487.0    |39.8256     |32557        |0            |1.0837              |0.0                 |
+|年度统计|2025     |O3       |339       |4068            |2969640.0    |65.2747     |1.0      |330.0    |38.0859     |85893        |0            |2.8924              |0.0                 |
+|四年总体|2022-2025|O3_24h   |342       |12276           |8961480.0    |73.0964     |1.0      |532.0    |61.2504     |50083        |0            |0.5589              |0.0                 |
+|年度统计|2022     |O3_24h   |342       |4104            |2995920.0    |107.4839    |3.0      |532.0    |43.7045     |12769        |0            |0.4262              |0.0                 |
+|年度统计|2023     |O3_24h   |342       |4104            |2995920.0    |103.5125    |3.0      |365.0    |50.2542     |11654        |0            |0.389               |0.0                 |
+|年度统计|2025     |O3_24h   |339       |4068            |2969640.0    |7.7192      |1.0      |230.0    |21.1172     |25660        |0            |0.8641              |0.0                 |
+|四年总体|2022-2025|O3_8h    |342       |16380           |1.1965608E7  |70.4624     |1.0      |300.0    |37.0531     |907726       |0            |7.5861              |0.0                 |
+|年度统计|2022     |O3_8h    |342       |4104            |2995920.0    |63.823      |1.0      |300.0    |36.8814     |13219        |0            |0.4412              |0.0                 |
+|年度统计|2023     |O3_8h    |342       |4104            |2995920.0    |66.0996     |1.0      |300.0    |35.7732     |89008        |0            |2.971               |0.0                 |
+|年度统计|2024     |O3_8h    |342       |4104            |3004128.0    |77.0688     |1.0      |278.0    |37.8158     |391155       |0            |13.0206             |0.0                 |
+|年度统计|2025     |O3_8h    |339       |4068            |2969640.0    |74.879      |1.0      |294.0    |35.9815     |414344       |0            |13.9527             |0.0                 |
+|四年总体|2022-2025|O3_8h_24h|342       |16380           |1.1965608E7  |70.489      |1.0      |300.0    |36.8288     |911932       |0            |7.6213              |0.0                 |
+|年度统计|2022     |O3_8h_24h|342       |4104            |2995920.0    |70.4468     |1.0      |300.0    |38.3546     |12867        |0            |0.4295              |0.0                 |
+|年度统计|2023     |O3_8h_24h|342       |4104            |2995920.0    |71.2554     |1.0      |300.0    |37.7802     |87906        |0            |2.9342              |0.0                 |
+|年度统计|2024     |O3_8h_24h|342       |4104            |3004128.0    |71.1075     |1.0      |277.0    |36.4079     |393434       |0            |13.0964             |0.0                 |
+|年度统计|2025     |O3_8h_24h|339       |4068            |2969640.0    |69.1328     |1.0      |294.0    |34.6032     |417725       |0            |14.0665             |0.0                 |
+|四年总体|2022-2025|PM10     |342       |16380           |1.1965608E7  |58.6698     |1.0      |20883.0  |85.6927     |192756       |5174         |1.6109              |0.0432              |
+|年度统计|2022     |PM10     |342       |4104            |2995920.0    |56.7785     |1.0      |10000.0  |74.3345     |15104        |838          |0.5042              |0.028               |
+|年度统计|2023     |PM10     |342       |4104            |2995920.0    |63.7731     |1.0      |9993.0   |96.1276     |20240        |1981         |0.6756              |0.0661              |
+|年度统计|2024     |PM10     |342       |4104            |3004128.0    |56.2922     |1.0      |9985.0   |82.9995     |51997        |982          |1.7309              |0.0327              |
+|年度统计|2025     |PM10     |339       |4068            |2969640.0    |57.8345     |1.0      |20883.0  |87.6708     |105415       |1373         |3.5498              |0.0462              |
+|四年总体|2022-2025|PM10_24h |342       |16380           |1.1965608E7  |58.3291     |1.0      |6149.0   |69.1924     |137906       |2694         |1.1525              |0.0225              |
+|年度统计|2022     |PM10_24h |342       |4104            |2995920.0    |56.738      |1.0      |4912.0   |62.4795     |12769        |486          |0.4262              |0.0162              |
+|年度统计|2023     |PM10_24h |342       |4104            |2995920.0    |63.5784     |1.0      |4062.0   |77.2156     |14063        |856          |0.4694              |0.0286              |
+|年度统计|2024     |PM10_24h |342       |4104            |3004128.0    |55.7065     |1.0      |6149.0   |64.4594     |29497        |613          |0.9819              |0.0204              |
+|年度统计|2025     |PM10_24h |339       |4068            |2969640.0    |57.2918     |1.0      |4790.0   |71.3848     |81577        |739          |2.747               |0.0249              |
+|四年总体|2022-2025|PM2.5    |342       |16380           |1.1965608E7  |30.6524     |1.0      |4146.0   |32.0582     |153072       |382          |1.2793              |0.0032              |
+|年度统计|2022     |PM2.5    |342       |4104            |2995920.0    |30.3143     |1.0      |1654.0   |30.547      |17118        |66           |0.5714              |0.0022              |
+|年度统计|2023     |PM2.5    |342       |4104            |2995920.0    |31.9637     |1.0      |2241.0   |33.3075     |18980        |50           |0.6335              |0.0017              |
+|年度统计|2024     |PM2.5    |342       |4104            |3004128.0    |30.5016     |1.0      |2999.0   |31.6917     |32551        |139          |1.0835              |0.0046              |
+|年度统计|2025     |PM2.5    |339       |4068            |2969640.0    |29.8232     |1.0      |4146.0   |32.586      |84423        |127          |2.8429              |0.0043              |
+|四年总体|2022-2025|PM2.5_24h|342       |16380           |1.1965608E7  |30.6623     |1.0      |2096.0   |28.0559     |138043       |99           |1.1537              |8.0E-4              |
+|年度统计|2022     |PM2.5_24h|342       |4104            |2995920.0    |30.2693     |1.0      |1105.0   |27.3311     |12799        |19           |0.4272              |6.0E-4              |
+|年度统计|2023     |PM2.5_24h|342       |4104            |2995920.0    |31.9529     |1.0      |766.0    |29.496      |14067        |0            |0.4695              |0.0                 |
+|年度统计|2024     |PM2.5_24h|342       |4104            |3004128.0    |30.5426     |1.0      |1513.0   |27.3197     |29548        |44           |0.9836              |0.0015              |
+|年度统计|2025     |PM2.5_24h|339       |4068            |2969640.0    |29.8776     |1.0      |2096.0   |27.9783     |81629        |36           |2.7488              |0.0012              |
+|四年总体|2022-2025|SO2      |342       |16380           |1.1965608E7  |8.3513      |1.0      |993.0    |6.9151      |147708       |0            |1.2344              |0.0                 |
+|年度统计|2022     |SO2      |342       |4104            |2995920.0    |8.8912      |1.0      |993.0    |7.5433      |14120        |0            |0.4713              |0.0                 |
+|年度统计|2023     |SO2      |342       |4104            |2995920.0    |8.6965      |1.0      |823.0    |7.353       |16482        |0            |0.5501              |0.0                 |
+|年度统计|2024     |SO2      |342       |4104            |3004128.0    |8.1726      |1.0      |800.0    |6.4221      |32199        |0            |1.0718              |0.0                 |
+|年度统计|2025     |SO2      |339       |4068            |2969640.0    |7.6391      |1.0      |826.0    |6.1684      |84907        |0            |2.8592              |0.0                 |
+|四年总体|2022-2025|SO2_24h  |342       |16380           |1.1965608E7  |8.3469      |1.0      |192.0    |4.917       |137892       |0            |1.1524              |0.0                 |
+|年度统计|2022     |SO2_24h  |342       |4104            |2995920.0    |8.8874      |1.0      |153.0    |5.3407      |12773        |0            |0.4263              |0.0                 |
+|年度统计|2023     |SO2_24h  |342       |4104            |2995920.0    |8.6925      |1.0      |176.0    |5.2254      |14050        |0            |0.469               |0.0                 |
+|年度统计|2024     |SO2_24h  |342       |4104            |3004128.0    |8.1657      |1.0      |113.0    |4.5562      |29489        |0            |0.9816              |0.0                 |
+|年度统计|2025     |SO2_24h  |339       |4068            |2969640.0    |7.6361      |1.0      |192.0    |4.3752      |81580        |0            |2.7471              |0.0                 |
++--------+---------+---------+----------+----------------+-------------+------------+---------+---------+------------+-------------+-------------+--------------------+--------------------+
+
+
+[5/5] 保存分析结果
+
+分析结果保存完成：
+Parquet： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/pollutant_statistics/pollutant_statistics_parquet
+CSV： /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/results/pollutant_statistics/pollutant_statistics_csv
+
+全国主要污染物统计分析完成！
+############ 结束 04_pollutant_statistics.py  返回码=0  用时 12 秒 ############
+
+############ 开始 05_city_pollution_clustering.py  2026-11-19 20:33:12 ############
+2026-11-19 20:33:14,334 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-11-19 20:33:14,334 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-11-19 20:33:14,770 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Traceback (most recent call last):
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/analysis/05_city_pollution_clustering.py", line 628, in main
+    data = load_dws_data(spark)
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/analysis/05_city_pollution_clustering.py", line 186, in load_dws_data
+    source = spark.read.orc(DWS_CITY_MONTH_INDICATOR_PATH)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/sql/readwriter.py", line 463, in orc
+    return self._df(self._jreader.orc(_to_seq(self._spark._sc, path)))
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/py4j/java_gateway.py", line 1321, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/sql/utils.py", line 111, in deco
+    return f(*a, **kw)
+  File "/home/hlj/.local/lib/python3.14/site-packages/py4j/protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+        "An error occurred while calling {0}{1}{2}.\n".
+        format(target_id, ".", name), value)
+py4j.protocol.Py4JJavaError: An error occurred while calling o38.orc.
+: org.apache.spark.SparkException: Could not read footer for file: hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFooterForFileError(QueryExecutionErrors.scala:722)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:82)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$4(OrcUtils.scala:98)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at scala.collection.TraversableOnce.collectFirst(TraversableOnce.scala:180)
+	at scala.collection.TraversableOnce.collectFirst$(TraversableOnce.scala:167)
+	at scala.collection.AbstractIterator.collectFirst(Iterator.scala:1431)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:98)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.inferSchema(OrcUtils.scala:136)
+	at org.apache.spark.sql.execution.datasources.orc.OrcFileFormat.inferSchema(OrcFileFormat.scala:81)
+	at org.apache.spark.sql.execution.datasources.DataSource.$anonfun$getOrInferFileFormatSchema$11(DataSource.scala:210)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.datasources.DataSource.getOrInferFileFormatSchema(DataSource.scala:207)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:411)
+	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:274)
+	at org.apache.spark.sql.DataFrameReader.$anonfun$load$3(DataFrameReader.scala:245)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:245)
+	at org.apache.spark.sql.DataFrameReader.orc(DataFrameReader.scala:622)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:357)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: org.apache.orc.FileFormatException: Malformed ORC file hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet. Invalid postscript.
+	at org.apache.orc.impl.ReaderImpl.ensureOrcFooter(ReaderImpl.java:462)
+	at org.apache.orc.impl.ReaderImpl.extractFileTail(ReaderImpl.java:795)
+	at org.apache.orc.impl.ReaderImpl.<init>(ReaderImpl.java:564)
+	at org.apache.orc.OrcFile.createReader(OrcFile.java:385)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$1(OrcUtils.scala:68)
+	at org.apache.spark.util.Utils$.tryWithResource(Utils.scala:2712)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:68)
+	... 29 more
+
+================================================================================
+全国城市空气质量 K-Means 聚类分析
+================================================================================
+分析年度： ['2022', '2023', '2024', '2025']
+城市聚类特征： ['AQI', 'PM25_24h', 'PM10_24h', 'SO2_24h', 'NO2_24h', 'CO_24h', 'O3_8h']
+K 值范围： [2, 3, 4, 5, 6, 7, 8]
+随机种子： 42
+
+================================================================================
+第一步：读取 Hive DWS 城市月度指标数据
+================================================================================
+
+程序执行失败：
+An error occurred while calling o38.orc.
+: org.apache.spark.SparkException: Could not read footer for file: hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFooterForFileError(QueryExecutionErrors.scala:722)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:82)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$4(OrcUtils.scala:98)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at scala.collection.TraversableOnce.collectFirst(TraversableOnce.scala:180)
+	at scala.collection.TraversableOnce.collectFirst$(TraversableOnce.scala:167)
+	at scala.collection.AbstractIterator.collectFirst(Iterator.scala:1431)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:98)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.inferSchema(OrcUtils.scala:136)
+	at org.apache.spark.sql.execution.datasources.orc.OrcFileFormat.inferSchema(OrcFileFormat.scala:81)
+	at org.apache.spark.sql.execution.datasources.DataSource.$anonfun$getOrInferFileFormatSchema$11(DataSource.scala:210)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.datasources.DataSource.getOrInferFileFormatSchema(DataSource.scala:207)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:411)
+	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:274)
+	at org.apache.spark.sql.DataFrameReader.$anonfun$load$3(DataFrameReader.scala:245)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:245)
+	at org.apache.spark.sql.DataFrameReader.orc(DataFrameReader.scala:622)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:357)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: org.apache.orc.FileFormatException: Malformed ORC file hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet. Invalid postscript.
+	at org.apache.orc.impl.ReaderImpl.ensureOrcFooter(ReaderImpl.java:462)
+	at org.apache.orc.impl.ReaderImpl.extractFileTail(ReaderImpl.java:795)
+	at org.apache.orc.impl.ReaderImpl.<init>(ReaderImpl.java:564)
+	at org.apache.orc.OrcFile.createReader(OrcFile.java:385)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$1(OrcUtils.scala:68)
+	at org.apache.spark.util.Utils$.tryWithResource(Utils.scala:2712)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:68)
+	... 29 more
+
+Traceback (most recent call last):
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/analysis/05_city_pollution_clustering.py", line 716, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/analysis/05_city_pollution_clustering.py", line 628, in main
+    data = load_dws_data(spark)
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/airdata/src/analysis/05_city_pollution_clustering.py", line 186, in load_dws_data
+    source = spark.read.orc(DWS_CITY_MONTH_INDICATOR_PATH)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/sql/readwriter.py", line 463, in orc
+    return self._df(self._jreader.orc(_to_seq(self._spark._sc, path)))
+                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/py4j/java_gateway.py", line 1321, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/sql/utils.py", line 111, in deco
+    return f(*a, **kw)
+  File "/home/hlj/.local/lib/python3.14/site-packages/py4j/protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+        "An error occurred while calling {0}{1}{2}.\n".
+        format(target_id, ".", name), value)
+py4j.protocol.Py4JJavaError: An error occurred while calling o38.orc.
+: org.apache.spark.SparkException: Could not read footer for file: hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.cannotReadFooterForFileError(QueryExecutionErrors.scala:722)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:82)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$4(OrcUtils.scala:98)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at scala.collection.TraversableOnce.collectFirst(TraversableOnce.scala:180)
+	at scala.collection.TraversableOnce.collectFirst$(TraversableOnce.scala:167)
+	at scala.collection.AbstractIterator.collectFirst(Iterator.scala:1431)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:98)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.inferSchema(OrcUtils.scala:136)
+	at org.apache.spark.sql.execution.datasources.orc.OrcFileFormat.inferSchema(OrcFileFormat.scala:81)
+	at org.apache.spark.sql.execution.datasources.DataSource.$anonfun$getOrInferFileFormatSchema$11(DataSource.scala:210)
+	at scala.Option.orElse(Option.scala:447)
+	at org.apache.spark.sql.execution.datasources.DataSource.getOrInferFileFormatSchema(DataSource.scala:207)
+	at org.apache.spark.sql.execution.datasources.DataSource.resolveRelation(DataSource.scala:411)
+	at org.apache.spark.sql.DataFrameReader.loadV1Source(DataFrameReader.scala:274)
+	at org.apache.spark.sql.DataFrameReader.$anonfun$load$3(DataFrameReader.scala:245)
+	at scala.Option.getOrElse(Option.scala:189)
+	at org.apache.spark.sql.DataFrameReader.load(DataFrameReader.scala:245)
+	at org.apache.spark.sql.DataFrameReader.orc(DataFrameReader.scala:622)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:357)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.lang.Thread.run(Thread.java:750)
+Caused by: org.apache.orc.FileFormatException: Malformed ORC file hdfs://localhost:9000/warehouse/air/dws/city_month_indicator/year=2022/month=01/part-00004-d8add737-d484-45c9-b410-e56f1570bea7.c000.snappy.parquet. Invalid postscript.
+	at org.apache.orc.impl.ReaderImpl.ensureOrcFooter(ReaderImpl.java:462)
+	at org.apache.orc.impl.ReaderImpl.extractFileTail(ReaderImpl.java:795)
+	at org.apache.orc.impl.ReaderImpl.<init>(ReaderImpl.java:564)
+	at org.apache.orc.OrcFile.createReader(OrcFile.java:385)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.$anonfun$readSchema$1(OrcUtils.scala:68)
+	at org.apache.spark.util.Utils$.tryWithResource(Utils.scala:2712)
+	at org.apache.spark.sql.execution.datasources.orc.OrcUtils$.readSchema(OrcUtils.scala:68)
+	... 29 more
+
+############ 结束 05_city_pollution_clustering.py  返回码=1  用时 5 秒 ############

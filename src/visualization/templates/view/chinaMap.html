@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据可视化</title>
+    <link rel="stylesheet" href="/css/chinaMap.css">
+</head>
+<body>
+
+    <!-- 头部的盒子 -->
+    <header>
+        <h1 id="index" style="cursor:pointer;">全国空气质量监测分析平台</h1>
+        <div class="showTime"></div>
+        <!-- <div class="leftNavig">你好</div> -->
+        <div class="rightNavig">
+            <a class="item" href="/dashboard">
+                <div class="pal">分析看板</div>
+                <div class="palB"></div>
+            </a>
+            <a class="item" href="/cityCompare">
+                <div class="pal">城市比较</div>
+                <div class="palB"></div>
+            </a>
+            <a class="item" href="/analPred">
+                <div class="pal">数据预测</div>
+                <div class="palB"></div>
+            </a>
+            <a class="item" href="/seasonCompare">
+                <div class="pal">四季对比</div>
+                <div class="palB"></div>
+            </a>
+            <a class="item" href="/today">
+                <div class="pal">实时天气</div>
+                <div class="palB"></div>
+            </a>
+        </div>
+    </header>
+    <div class="map1"></div>
+    <div class="map2"></div>
+    <div class="map3"></div>
+    <!-- 页面主体部分 -->
+    <section class="mainbox">
+        <div class="column">
+            <div class="panel data">
+                <h2>综合数据</h2>
+                <div class="chart">
+                    <ul class="clearfix">
+                        <li>
+                            <div class="target">{{ parameter.overall.region }}</div>
+                            <span>统计行政区数</span>
+                        </li>
+                        <li>
+                            <div class="target">{{ parameter.overall.city }}</div>
+                            <span>共计城市数</span>
+                        </li>
+                        <li>
+                            <div class="target">{{ parameter.overall.aqi }}</div>
+                            <span>综合AQI指数</span>
+                        </li>
+                        <li>
+                            <div class="target">{{ parameter.overall.day }}</div>
+                            <span>累计统计天数</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel bar">
+                <h2>历年AQI指标</h2>
+                <div class="chartB"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <div class="column">
+            <!-- 地图模块 -->
+            <div class="map">
+                <div class="tip">
+                    <span>全国历年数据一览（截至 {{ parameter.latest_date }}）</span>
+                    <span class="click">点击地图查看省级城市</span>
+                </div>
+                <button id="togglePoints" class="btn">开关</button>
+{#                <button id="getAqiToday" class="btn" style="right: 50px">刷新</button>#}
+                <div class="echart"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <!-- 折线图 -->
+            <div class="panel line">
+                <h2>AQI综合指标监测</h2>
+                <ul class="select">
+                    {% for year in parameter.years %}
+                    <li{% if year == parameter.default_year %} class="selected"{% endif %}>{{ year }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <div class="column">
+            <div class="panel rank">
+                <h2>全国各省空气质量排行榜</h2>
+                <div class="chart">
+                    <div class="colName">
+                        <span>省份</span>
+                        <span>AQI</span>
+                        <span>排名</span>
+                    </div>
+                    <div id="FontScroll" class="myscroll">
+                        <ul id="rank">
+                            {% for item in parameter.rank %}
+                            <li>
+                                <div class="row">
+                                    <span>{{item.place}}</span>
+                                    <span>{{item.aqi | int}}</span>
+                                    <span>{{item.rank}}</span>
+                                </div>
+                            </li>
+                            {% endfor %}
+                            <li>
+                                <div class="row">
+                                    <span>台湾</span>
+                                    <span>-</span>
+                                    <span>-</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+
+            <div class="panel radar">
+                <h2>大气污染物检测图</h2>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel pie">
+                <h2>空气质量指数类别分布</h2>
+                <div class="chart"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+    </section>
+    <script>
+        let time = null;
+        function selectWeek(date) {
+            let dayOfWeek = date.getDay();
+            let weekDay = null
+            switch (dayOfWeek) {
+                case 1:
+                    weekDay = "星期一"
+                    break;
+                case 2:
+                    weekDay = "星期二"
+                    break;
+                case 3:
+                    weekDay = "星期三"
+                    break;
+                case 4:
+                    weekDay = "星期四"
+                    break;
+                case 5:
+                    weekDay = "星期五"
+                    break;
+                case 6:
+                    weekDay = "星期六"
+                    break;
+                case 0:
+                    weekDay = "星期天"
+                    break;
+                default:
+                    weekDay = "日期获取失败"
+            }
+            return weekDay;
+        }
+        function InsertZero(num) {
+            if (num < 10) {
+                num = "0" + num;
+            }
+            return num;
+        }
+        function AlterTime() {
+            clearTimeout(time);
+            let date = new Date();
+            let year = date.getFullYear();
+            let month = date.getMonth() + 1;
+            let day = date.getDate();
+            let hour = date.getHours();
+            let minutes = InsertZero(date.getMinutes());
+            let s = InsertZero(date.getSeconds());
+            let week = selectWeek(date);
+            document.querySelector(".showTime").innerHTML = year + "/" + InsertZero(month) + "/" + InsertZero(day) + " " + hour + ":" + minutes + ":" + s;
+            time = setTimeout(AlterTime, 1000);   // 设置定时器，循环运行
+        }
+        time = setTimeout(AlterTime, 1000);    // 开始运行
+    </script>
+    <script src="/js/flexible.js"></script>
+    <script src="/js/echarts.min.js"></script>
+    <script src="/js/china.js"></script>
+    <script src="/js/jquery-3.7.1.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/chinaMap.js"></script>
+</body>
+
+</html>

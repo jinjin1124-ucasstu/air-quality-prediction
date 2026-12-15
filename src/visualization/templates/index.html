@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+    <meta name="renderer" content="webkit">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* 声明字体*/
+    @font-face {
+        font-family: electronicFont;
+        src: url(/font/DS-DIGIT.TTF);
+    }
+
+    html {
+        background-color: #050b16;
+    }
+
+    body {
+        /* fixed 全屏背景：不受 .total/.bg 的 rem 高度限制，
+           任何宽高比屏幕都不会在底部露出白色 */
+        background: url(/imgs/bg01warp.png) center bottom / cover no-repeat fixed;
+        background-color: #050b16;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .total {
+        width: 100%;
+        height: 13.5rem;
+    }
+
+    .title {
+        color: white;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        height: 8rem;
+        line-height: 10.5rem;
+    }
+
+    h1 {
+        font-size: 60px;
+        font-family: electronicFont;
+        text-shadow: 5px 5px 4px rgb(22, 129, 201);
+        letter-spacing:5px;
+    }
+
+    .content{
+        width: 100%;
+    }
+
+    .btn{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+    button{
+        background-color:dodgerblue;
+        color:white;
+        width: 300px;
+        height: 47px;
+        border:0;
+        font-size: 25px;			
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+    } 
+    .bg{
+        position: absolute;
+        z-index: -1;
+        width:100%;
+        height:13.5rem;
+        padding-bottom: 35px; 
+        overflow: hidden; 
+        font-size:30px;
+    }
+    #animations{ 
+        width:100%;
+        height:100%; 
+        overflow: hidden; 
+    }
+    .animation{ position: absolute; }
+    .animation1{left:1%; top:1%; transform:scale(1); }
+    .animation2{left: 0.5%; bottom:13%; transform:scale(0.5); }
+    .animation3{left: 20%; top:60%; transform:scale(1); }
+    .animation4{left: 30%; top:15%; transform:scale(.9); }
+    .animation5{left: 45%; top:2%; transform:scale(0.3); }
+    .animation6{left: 60%; top:-2%; transform:scale(.8); }
+    .animation7{left: 70%; top:40%; transform:scale(1); }
+    .animation8{right: 12%; top:8%; transform:scale(1.1); }
+    .animation9{left: 90%; bottom:12%; transform:scale(1); }
+    .animation10{left: 50%; top:80%; transform:scale(1.5); }
+    .animation10 div{ animation-direction:reverse; }
+    .animation div{ position: absolute; top: 0;left: 0;width:5rem; height:5rem;  border-radius:50%; animation:move linear infinite;opacity: .3;filter:alpha(opacity=30);}
+    .animation .animate1{ background:url("/imgs/1.png") no-repeat; background-size: 100%; animation-duration:30s;}
+    .animation .animate2{ background:url("/imgs/2.png") no-repeat; background-size: 100%;  animation-duration:20s; animation-direction:reverse;}
+    .animation .animate3{ background:url("/imgs/3.png") no-repeat; background-size: 100%;  animation-duration:15s; }
+    .fanzhuan .animate1{ animation-direction:reverse; animation-duration:25s;}
+    .fanzhuan .animate2{ animation-direction:normal; animation-duration:15s;}
+    .fanzhuan .animate3{ animation-direction:reverse; animation-duration:10s;}
+@keyframes move{
+	0%{transform:rotate(0deg)}
+	100%{transform:rotate(360deg)}	
+} 
+</style>
+
+<body>
+    <div class="bg">
+        <div id="animations">
+            <div class="animation animation1">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation2">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation3 fanzhuan">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation4">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation5 fanzhuan">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation6">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation7 fanzhuan">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation8">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation9 fanzhuan">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+            <div class="animation animation10">
+                <div class="animate1"></div>
+                <div class="animate2"></div>
+                <div class="animate3"></div>
+            </div>
+        </div>
+    </div>
+    <div class="total">
+        <div class="title">
+            <i><h1>全国空气质量监测分析平台</h1></i>
+        </div>
+        <div class="content">
+            <div class="btn">
+                <button onclick="window.location.href='/chinaMap'">Enter</button> 
+            </div>
+        </div>
+    </div>
+</body>
+<script src="/js/flexible.js"></script>
+
+</html>

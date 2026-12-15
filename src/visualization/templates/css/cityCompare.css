@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+/* 声明字体*/
+@font-face {
+  font-family: electronicFont;
+  src: url(/font/DS-DIGIT.TTF);
+}
+body {
+  background: url(/images/bg.png) no-repeat top center;
+  background-size: cover;
+  background-color: #050b16;
+  min-height: 100vh;
+  line-height: 1.15;
+}
+header .title {
+  margin-top: 0.3rem;
+  color: white;
+  text-align: center;
+  font-size: 34px;
+}
+header .back {
+  width: 80%;
+  font-size: 30px;
+  text-align: right;
+}
+header .back a {
+  /* 原 0.5rem 上下边距使整页总高超出一屏（13.5rem），收紧后正好装满视口 */
+  margin: 0.1rem 0;
+  color: #508fd7;
+}
+.mainbox {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  /* 设计宽 24rem，随 rem 等比缩放并水平居中，宽屏下不再贴左 */
+  max-width: 24rem;
+  margin: 0.2rem auto 0;
+}
+.mainbox .box {
+  border: 2px solid #2e5cab;
+  text-align: center;
+  width: 90%;
+  /* 比内部图表区（charts 底约 10.64rem）多留 0.4rem 内边距 */
+  height: 11.1rem;
+}
+.mainbox .box .panel {
+  flex: 1;
+}
+.mainbox .box .panel:nth-child(3) {
+  flex: 10;
+  position: relative;
+}
+.mainbox .box form {
+  width: 100%;
+  height: 0.5rem;
+  border-bottom: 1px solid #0e7ba3;
+  padding: 1px;
+  line-height: 0.5rem;
+}
+.mainbox .box form .ipt {
+  width: 100%;
+  height: 0.4375rem;
+  border: 2px solid #0e7ba3;
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+  color: white;
+}
+.mainbox .box form .ipt .cityTime {
+  display: flex;
+  height: 0.4375rem;
+  line-height: 0.4rem;
+}
+.mainbox .box form .ipt .cityTime div {
+  margin-left: 0.125rem;
+}
+.mainbox .box form .ipt .cityTime div input {
+  width: 1rem;
+  padding-left: 0.05rem;
+}
+.mainbox .box form .ipt .cityTime div:nth-child(3) input,
+.mainbox .box form .ipt .cityTime div:nth-child(4) input {
+  width: 1.7rem;
+}
+.mainbox .box form .ipt .cityTime img {
+  width: 0.25rem;
+  height: 0.25rem;
+  margin: 0.05rem 0.1rem;
+  cursor: pointer;
+}
+.mainbox .box form .ipt .dataType {
+  display: flex;
+  height: 0.4375rem;
+}
+.mainbox .box form .ipt .dataType div {
+  height: 0.4rem;
+  margin-right: 0.125rem;
+  line-height: 0.4rem;
+}
+.mainbox .box form .ipt .dataType div span {
+  margin-top: -10px;
+}
+.mainbox .box .select {
+  width: 100%;
+  height: 0.4375rem;
+  color: #596DA2;
+  border-bottom: 1px solid #0e7ba3;
+  position: relative;
+}
+.mainbox .box .select .tip {
+  position: absolute;
+  width: 30%;
+  height: 84%;
+  bottom: 0;
+  display: flex;
+}
+.mainbox .box .select .tip a {
+  height: 0.375rem;
+  width: 0.7rem;
+  line-height: 0.375rem;
+  margin-left: 0.25rem;
+  font-size: 0.2rem;
+  border: 1px solid #1697c6;
+  background-color: #085656;
+  opacity: 0.7;
+  border-radius: 5px;
+  color: white;
+}
+.mainbox .box .select .tip .selected {
+  background-color: #02021e;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  border-bottom: 1px solid #02021e;
+}
+.mainbox .box .charts {
+  width: 100%;
+  height: 9.7rem;
+  display: flex;
+  margin-top: 0.125rem;
+  position: absolute;
+}
+.mainbox .box .charts .line {
+  width: 75%;
+  height: 100%;
+  color: #71DDF9;
+  /* 弹性列：上下两块各占一半，避免固定高度累加把第二张图顶出画布 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 0;
+}
+.mainbox .box .charts .line > div {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* 覆盖 HTML 里第二个 div 的内联 margin-top:.3rem，统一用 gap 控制间距 */
+.mainbox .box .charts .line > div { margin-top: 0 !important; }
+.mainbox .box .charts .line h2 {
+  font-size: 20px;
+  margin-bottom: 0.125rem;
+  flex: 0 0 auto;
+}
+.mainbox .box .charts .line h4 {
+  flex: 0 0 auto;
+}
+.mainbox .box .charts .line .echart {
+  /* 不再固定 4rem：吃掉标题之外的剩余高度，杜绝出框 */
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.mainbox .box .charts .chart {
+  width: 27%;
+}
+.mainbox .box .charts .chart .pie {
+  height: 50%;
+  color: #35884f;
+  /* 弹性列布局：标题固定、图形吃掉剩余高度，避免小视口下图形溢出压到相邻面板 */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 0.1rem;
+}
+/* 箱线图面板比雷达图略下移一点 */
+.mainbox .box .charts .chart .pie:nth-child(2) {
+  padding-top: 0.2rem;
+}
+.mainbox .box .charts .chart .pie h2 {
+  font-size: 20px;
+  flex: 0 0 auto;
+  margin-bottom: 0.05rem;
+}
+.mainbox .box .charts .chart .pie .graph {
+  /* 不再用固定 4.2rem：随面板剩余空间自适应，杜绝重叠 */
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.mainbox .box .active {
+  position: absolute;
+  width: 100%;
+  height: 9.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #71DDF9;
+  justify-content: space-evenly;
+}
+.mainbox .box .active h2 {
+  font-size: 25;
+}
+.mainbox .box .echarts {
+  width: 90%;
+  height: 9rem;
+}
+/* 约束屏幕尺寸 */
+@media screen and (max-width: 1024px) {
+  html {
+    font-size: 42px;
+  }
+}
+@media screen and (min-width: 1920px) {
+  html {
+    font-size: 80px;
+  }
+}

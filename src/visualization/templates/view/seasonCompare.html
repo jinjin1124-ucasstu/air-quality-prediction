@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四季对比</title>
+    <link rel="stylesheet" href="/css/seasonCompare.css">
+</head>
+<body>
+<header>
+    <h1 id="index" style="cursor:pointer;">全国空气质量监测分析平台</h1>
+    <div class="showTime"></div>
+    <div class="rightNavig">
+        <a class="item back" href="/chinaMap">
+            <div class="pal">返回首页</div><div class="palB"></div>
+        </a>
+    </div>
+</header>
+
+<div class="kpi-row">
+    <div class="kpi"><div class="num" id="kpiBest">--</div><div class="label">最优季 · 四年均 AQI</div></div>
+    <div class="kpi"><div class="num warn" id="kpiWorst">--</div><div class="label">最差季 · 四年均 AQI</div></div>
+    <div class="kpi"><div class="num warn" id="kpiGap">--</div><div class="label">冬夏差（相对夏季）</div></div>
+    <div class="kpi"><div class="num" id="kpiCities">342</div><div class="label">参与统计城市</div></div>
+</div>
+
+<section class="mainbox">
+    <!-- 左栏 -->
+    <div class="column left">
+        <div class="panel" style="flex:0.95">
+            <h2>四季排名 <small>四年加权 AQI（越小越优）</small></h2>
+            <div class="chart"><div class="rank-list" id="rankList"><div class="loading">加载中…</div></div></div>
+            <div class="panel-footer"></div>
+        </div>
+        <div class="panel" style="flex:1.05">
+            <h2>逐年四季走势 <small>2022—2025</small></h2>
+            <div class="chart" id="chartYear">加载中…</div>
+            <div class="panel-footer"></div>
+        </div>
+    </div>
+
+    <!-- 中栏 -->
+    <div class="column center">
+        <div class="panel" style="flex:1.2">
+            <h2>四季四年对比 <small>加权 AQI</small></h2>
+            <div class="chart" id="chartFour">加载中…</div>
+            <div class="panel-footer"></div>
+        </div>
+        <div class="panel notes-panel">
+            <h2>口径说明</h2>
+            <div class="chart"><ul class="notes">
+                <li>城市月均值按<b>记录数加权</b>，避免缺报城市权重失真。</li>
+                <li>冬季含<b>上年 12 月 + 当年 1—2 月</b>，春季为 3—5 月。</li>
+                <li>数据源：SparkSQL 离线统计 <b>stat_aqi_season_*</b> 表，2022—2025 四年、342 城。</li>
+            </ul></div>
+            <div class="panel-footer"></div>
+        </div>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="column right">
+        <div class="panel" style="flex:1">
+            <h2>季节分布 <small>四年均值占比</small></h2>
+            <div class="chart" id="chartPie">加载中…</div>
+            <div class="panel-footer"></div>
+        </div>
+        <div class="panel notes-panel" style="flex:1">
+            <h2>结论</h2>
+            <div class="chart"><ul class="notes" id="conclusion">
+                <li class="loading">加载中…</li>
+            </ul></div>
+            <div class="panel-footer"></div>
+        </div>
+    </div>
+</section>
+
+<script src="/js/echarts.min.js"></script>
+<script src="/js/flexible.js"></script>
+<script src="/js/seasonCompare.js"></script>
+</body>
+</html>

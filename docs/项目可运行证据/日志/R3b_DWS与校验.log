@@ -1,0 +1,206 @@
+===== R3b 开始 2026-12-03 09:37:26 =====
+
+
+===== [7. DWS 日汇总（城市×日 AQI/等级/首要污染物）] 2026-12-03 09:37:26 =====
+===== [7. DWS 日汇总（城市×日 AQI/等级/首要污染物）] 2026-12-03 09:37:26 =====
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = ac65dbdb-76cb-4078-8fb8-a24e08351fa2
+Hive Session ID = ac65dbdb-76cb-4078-8fb8-a24e08351fa2
+Hive Session ID = 1dc232f4-5927-4881-a36f-ab72644497f9Hive Session ID = 1dc232f4-5927-4881-a36f-ab72644497f9
+
+DWS 写入完成
+DWS 写入完成
+
+
+===== [8. 三层行数对账] 2026-12-03 09:38:26 =====
+===== [8. 三层行数对账] 2026-12-03 09:38:26 =====
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = d2279289-b5f7-4007-a288-d09e111ea149Hive Session ID = d2279289-b5f7-4007-a288-d09e111ea149
+
+Hive Session ID = e2b8440b-508b-445c-9aec-ba0da16d1d65Hive Session ID = e2b8440b-508b-445c-9aec-ba0da16d1d65
+
+DWD	10456992
+ODS	10456992
+DWS-DAY	31122
+DWD	10456992
+ODS	10456992
+DWS-DAY	31122
+
+
+===== [9. 分区数] 2026-12-03 09:38:43 =====
+===== [9. 分区数] 2026-12-03 09:38:43 =====
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = 403815d7-7ace-4f68-aad4-903dd828db95Hive Session ID = 403815d7-7ace-4f68-aad4-903dd828db95
+
+Hive Session ID = f68a4582-06ad-4f0f-adec-d956555f3f61
+Hive Session ID = f68a4582-06ad-4f0f-adec-d956555f3f61
+91
+91
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = 3493c8fa-9ee7-4e92-872d-28be700038a8
+Hive Session ID = 3493c8fa-9ee7-4e92-872d-28be700038a8
+Hive Session ID = db5bbdad-f396-4a49-a592-b380c2a01e82
+Hive Session ID = db5bbdad-f396-4a49-a592-b380c2a01e82
+91
+91
+
+
+===== [10. 分区裁剪演示：北京逐月 PM2.5（DWD）] 2026-12-03 09:39:08 =====
+===== [10. 分区裁剪演示：北京逐月 PM2.5（DWD）] 2026-12-03 09:39:08 =====
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = 37d861af-4514-4f95-a77b-cbab076134a7
+Hive Session ID = 37d861af-4514-4f95-a77b-cbab076134a7
+Hive Session ID = 0f900c95-3682-499f-8ea7-6c1255f1f5b5
+Hive Session ID = 0f900c95-3682-499f-8ea7-6c1255f1f5b5
+2024-01	37.05	7442024-01	37.05	744
+2024-02	39.05	696
+2024-03	42.28	744
+
+2024-02	39.05	696
+2024-03	42.28	744
+
+
+===== [11. 空气质量等级天数占比（DWS）] 2026-12-03 09:39:22 =====
+===== [11. 空气质量等级天数占比（DWS）] 2026-12-03 09:39:22 =====
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = b850ce2c-ac0f-4941-bdc0-5cea3e497b85Hive Session ID = b850ce2c-ac0f-4941-bdc0-5cea3e497b85
+
+Hive Session ID = 44cf5029-1f20-4507-b995-aeb03860eb78
+Hive Session ID = 44cf5029-1f20-4507-b995-aeb03860eb78
+良	13561
+优	12297
+轻度污染	3522
+中度污染	1012
+重度污染	526
+良	13561
+优	12297
+轻度污染	3522
+中度污染	1012
+重度污染	526
+严重污染	189
+无数据	15
+严重污染	189
+无数据	15
+
+
+===== [12. 2024-03-31 重点城市日 AQI 抽样] 2026-12-03 09:39:35 =====
+===== [12. 2024-03-31 重点城市日 AQI 抽样] 2026-12-03 09:39:35 =====
+SLF4J: Class path contains multiple SLF4J bindings.SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+
+SLF4J: Found binding in [jar:file:/home/hlj/software/apache-hive-3.1.3-bin/lib/log4j-slf4j-impl-2.17.1.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/hlj/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+SLF4J: Actual binding is of type [org.apache.logging.slf4j.Log4jLoggerFactory]
+Hive Session ID = 3a970dd4-2a05-4c46-8850-f96de8299104Hive Session ID = 3a970dd4-2a05-4c46-8850-f96de8299104
+
+Hive Session ID = 26dbd5a3-55e8-4d2a-bc1a-74fa3c18c069
+Hive Session ID = 26dbd5a3-55e8-4d2a-bc1a-74fa3c18c069
+2024-03-31	和田地区	462	严重污染	PM10
+2024-03-31	吐鲁番地区	325	严重污染	PM10
+2024-03-31	哈密地区	176	中度污染	PM10
+2024-03-31	喀什地区	154	中度污染	PM10
+2024-03-31	和田地区	462	严重污染	PM10
+2024-03-31	吐鲁番地区	325	严重污染	PM10
+2024-03-31	哈密地区	176	中度污染	PM10
+2024-03-31	喀什地区	154	中度污染	PM10
+2024-03-31	克孜勒苏柯尔克孜自治州	146	轻度污染	PM10
+2024-03-31	西双版纳州	119	轻度污染	PM2.5
+2024-03-31	酒泉	105	轻度污染	PM10
+2024-03-31	平顶山	103	轻度污染	PM10
+2024-03-31	淮南	102	轻度污染	PM10
+2024-03-31	雄安新区	101	轻度污染	PM10
+2024-03-31	克孜勒苏柯尔克孜自治州	146	轻度污染	PM10
+2024-03-31	西双版纳州	119	轻度污染	PM2.5
+2024-03-31	酒泉	105	轻度污染	PM10
+2024-03-31	平顶山	103	轻度污染	PM10
+2024-03-31	淮南	102	轻度污染	PM10
+2024-03-31	雄安新区	101	轻度污染	PM10
+
+
+===== [13. 存储格式与压缩（报告第 4 章素材）] 2026-12-03 09:39:46 =====
+===== [13. 存储格式与压缩（报告第 4 章素材）] 2026-12-03 09:39:46 =====
+--- DWD 目录（ORC 文件）---
+--- DWD 目录（ORC 文件）---
+Location:           	hdfs://localhost:9000/data/hive/warehouse/dwd/air_quality	 
+Table Type:         	MANAGED_TABLE       	 
+InputFormat:        	org.apache.hadoop.hive.ql.io.orc.OrcInputFormat	 
+Compressed:         	No                  	 
+Location:           	hdfs://localhost:9000/data/hive/warehouse/dwd/air_quality	 
+Table Type:         	MANAGED_TABLE       	 
+InputFormat:        	org.apache.hadoop.hive.ql.io.orc.OrcInputFormat	 
+Compressed:         	No                  	 
+--- ODS 目录（TEXTFILE）---
+--- ODS 目录（TEXTFILE）---
+Location:           	hdfs://localhost:9000/data/hive/warehouse/ods/air_quality	 
+Table Type:         	EXTERNAL_TABLE      	 
+InputFormat:        	org.apache.hadoop.mapred.TextInputFormat	 
+Compressed:         	No                  	 
+Location:           	hdfs://localhost:9000/data/hive/warehouse/ods/air_quality	 
+Table Type:         	EXTERNAL_TABLE      	 
+InputFormat:        	org.apache.hadoop.mapred.TextInputFormat	 
+Compressed:         	No                  	 
+
+
+===== [完成 2026-12-03 09:40:02] 2026-12-03 09:40:02 =====
+===== [完成 2026-12-03 09:40:02] 2026-12-03 09:40:02 =====
+STEP5_DONE
+STEP5_DONE
+===== R3b 结束 2026-12-03 09:40:02 rc=0 =====

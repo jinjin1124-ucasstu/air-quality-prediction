@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/cityCompare.css">
+    <title>城市比较</title>
+</head>
+
+<body>
+    <header>
+        <h1 class="title">城市空气质量比较</h1>
+        <div class="back">
+            <a href="/chinaMap">返回</a>
+        </div>
+    </header>
+    <section class="mainbox">
+        <div class="box">
+            <div class="panel">
+                <form action="">
+                    <div class="ipt">
+                        <div class="cityTime">
+                            <div>
+                                <span>城市1</span>
+                                <input type="text" id="cityInput" name="city1" value="沈阳">
+                            </div>
+                            <div>
+                                <span>城市2</span>
+                                <input type="text" id="cityInput" name="city2" value="北京">
+                            </div>
+                            <div>
+                                <span>开始时间</span>
+                                <input type="date" id="cityInput" name="date1" value="{{ start_date }}">
+                            </div>
+                            <div>
+                                <span>结束时间</span>
+                                <input type="date" id="cityInput" name="date2" value="{{ end_date }}">
+                            </div>
+                            <img class="btn" src="/images/search.png" alt="">
+                        </div>
+                        <div class="dataType">
+                            <!-- <div>
+                                <input type="radio" name="type" value="HOUR">
+                                <span>小时</span>
+                            </div> -->
+                            <div>
+                                <input type="radio" name="type" value="DAY">
+                                <span>天</span>
+                            </div>
+                            <div>
+                                <input type="radio" name="type" value="MONTH" checked>
+                                <span>月</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="panel">
+                <div class="select">
+                    <div class="tip">
+                        <a class="aqi selected" href="#">AQI</a>
+                        <a class="pm2_5" href="#">PM2.5</a>
+                        <a class="pm10" href="#">PM10</a>
+                        <a class="co" href="#">CO</a>
+                        <a class="no2" href="#">NO2</a>
+                        <a class="o3" href="#">O3</a>
+                        <a class="so2" href="#">SO2</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel target">
+                <!-- AQI -->
+                <div class="charts">
+                    <div class="line">
+                        <div>
+                            <h2><span class="cityVS">沈阳VS北京</span>AQI变化趋势</h2>
+                            <h4 class="cityAvg">平均AQI 沈阳:80 北京:65</h4>
+                            <div class="echart echart1"></div>
+                        </div>
+                        <div style="margin-top: .3rem;">
+                            <h2><span class="cityVS">沈阳VS北京</span>日空气质量比较</h2>
+                            <h4 class="better">北京空气质量较好</h4>
+                            <div class="echart echart2"></div>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <div class="pie">
+                            <h2><span class="city1">沈阳</span>VS<span class="city2">北京</span> 分项污染物对比</h2>
+                            <div class="graph one"></div>
+                        </div>
+                        <div class="pie">
+                            <h2><span class="city1">沈阳</span>VS<span class="city2">北京</span> AQI 分布对比</h2>
+                            <div class="graph two"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- pm2_5 -->
+                <div class="pm2_5_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+                <!-- pm10 -->
+                <div class="pm10_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+                <!-- co_ -->
+                <div class="co_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+                <!-- no2_ -->
+                <div class="no2_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+                <!-- o3_ -->
+                <div class="o3_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+                <!-- so2_ -->
+                <div class="so2_ active">
+                    <h2><span class="cityVS"></span></h2>
+                    <h4 class="cityAvg"></h4>
+                    <div class="echarts"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="/js/flexible.js"></script>
+    <script src="/js/echarts.min.js"></script>
+    <script src="/js/jquery-3.7.1.js"></script>
+    <script src="/js/china.js"></script>
+    <script src="/js/cityCompare.js"></script>
+    <script>
+        $(function () {
+            $(".target").children().slice(1).hide();
+            $(".tip a").click(function () {
+                let aList = $(".tip").children();
+                for (let i = 0; i < aList.length; i++) {
+                    $(aList[i]).removeClass("selected");
+                }
+                $(".target").children().hide();
+                let classLabel = $(this).attr("class");
+                // console.log(classLabel);
+                $(this).addClass("selected");
+                if (classLabel === "aqi") {
+                    $(".charts").show();
+                } else if (classLabel === "pm2_5") {
+                    $(".pm2_5_").show();
+                } else if (classLabel === "pm10") {
+                    $(".pm10_").show();
+                } else if (classLabel === "co") {
+                    $(".co_").show();
+                } else if (classLabel === "so2") {
+                    $(".so2_").show();
+                } else if (classLabel === "o3") {
+                    $(".o3_").show();
+                } else if (classLabel === "no2") {
+                    $(".no2_").show();
+                }
+                window.dispatchEvent(new Event("resize"));
+            });
+        })
+    </script>
+</body>
+
+</html>

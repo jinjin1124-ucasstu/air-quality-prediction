@@ -1,0 +1,323 @@
+===== R6 建模 开始 2026-12-03 09:44:12 =====
+Python 3.14.4
+
+######## 01_prepare_features 2026-12-03 09:44:12 ########
+2026-12-03 09:44:14,976 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:44:14,977 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:44:15,455 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                        (0 + 24) / 24]                                                                                [info] 从 HDFS DWS 读取 114660 行
+[ok] 月度长表 -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/intermediate/dws_city_month_long.parquet
+[info] 特征表行数： 15341
+split
+train    7178
+val      4095
+test     4068
+[ok] 特征表 -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/intermediate/feature_table.parquet
+[01_prepare_features] rc=0
+
+######## 02_train_random_forest 2026-12-03 09:44:22 ########
+2026-12-03 09:44:24,055 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:44:24,057 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:44:24,470 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-03 09:44:34,182 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1233.3 KiB
+2026-12-03 09:44:35,019 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.1 MiB
+[Stage 27:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:36,343 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 3.6 MiB
+[Stage 28:>                                                         (0 + 1) / 1][Stage 29:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:41,997 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1287.1 KiB
+[Stage 46:>                                                         (0 + 1) / 1][Stage 47:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:43,356 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+[Stage 48:>                                                         (0 + 1) / 1][Stage 49:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:45,232 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 4.2 MiB
+[Stage 50:>                                                         (0 + 1) / 1][Stage 51:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:48,305 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 7.3 MiB
+[Stage 52:>                                                         (0 + 1) / 1][Stage 53:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:52,427 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 12.0 MiB
+[Stage 54:>                                                         (0 + 1) / 1]2026-12-03 09:44:54,345 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1402.6 KiB
+[Stage 55:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:44:58,435 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 18.7 MiB
+[Stage 56:>                                                         (0 + 1) / 1]2026-12-03 09:45:00,661 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.0 MiB
+[Stage 57:>                                                         (0 + 1) / 1]                                                                                [Stage 66:>                                                         (0 + 1) / 1]                                                                                [Stage 68:>                                                         (0 + 1) / 1]                                                                                [Stage 72:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:10,392 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1868.5 KiB
+[Stage 74:>                                                         (0 + 1) / 1][Stage 75:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:12,226 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+[Stage 76:>                                                         (0 + 1) / 1][Stage 77:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:15,229 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 6.2 MiB
+[Stage 78:>                                                         (0 + 1) / 1][Stage 79:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:19,582 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 10.8 MiB
+[Stage 80:>                                                         (0 + 1) / 1]2026-12-03 09:45:22,321 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1311.4 KiB
+[Stage 81:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:26,038 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 17.9 MiB
+[Stage 82:>                                                         (0 + 1) / 1]2026-12-03 09:45:29,111 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.0 MiB
+[Stage 83:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:34,623 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 19.8 MiB
+[Stage 84:>                                                         (0 + 1) / 1]2026-12-03 09:45:37,222 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 85:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:43,037 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 21.0 MiB
+[Stage 86:>                                                         (0 + 1) / 1]2026-12-03 09:45:45,100 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 87:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:50,826 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 22.7 MiB
+[Stage 88:>                                                         (0 + 1) / 1]2026-12-03 09:45:52,328 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 89:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:45:58,011 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 21.1 MiB
+[Stage 90:>                                                         (0 + 1) / 1]2026-12-03 09:46:00,300 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 91:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:46:06,061 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 21.9 MiB
+[Stage 92:>                                                         (0 + 1) / 1]2026-12-03 09:46:07,820 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 93:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:46:13,374 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 15.4 MiB
+[Stage 94:>                                                         (0 + 1) / 1]2026-12-03 09:46:14,509 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1517.7 KiB
+[Stage 95:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:46:18,219 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 4.5 MiB
+[Stage 97:>                                                         (0 + 1) / 1]                                                                                2026-12-03 09:46:19,728 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.5 MiB
+[Stage 100:>                                                        (0 + 1) / 1]                                                                                [Stage 108:============================>                            (1 + 1) / 2]                                                                                [Stage 110:============================>                            (1 + 1) / 2]                                                                                [Stage 112:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:24,943 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1018.7 KiB
+[Stage 114:>                                                        (0 + 2) / 2][Stage 114:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:26,063 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1906.8 KiB
+[Stage 116:>                                                        (0 + 2) / 2][Stage 116:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:27,809 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 3.5 MiB
+[Stage 118:>                                                        (0 + 2) / 2][Stage 118:============================>                            (1 + 1) / 2][Stage 119:>                                                        (0 + 2) / 2][Stage 119:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:30,508 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 6.5 MiB
+[Stage 120:>                                                        (0 + 2) / 2][Stage 120:============================>                            (1 + 1) / 2][Stage 121:>                                                        (0 + 2) / 2][Stage 121:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:34,280 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 11.6 MiB
+[Stage 122:>                                                        (0 + 2) / 2][Stage 122:============================>                            (1 + 1) / 2]2026-12-03 09:46:37,280 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1420.1 KiB
+[Stage 123:>                                                        (0 + 2) / 2][Stage 123:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:39,927 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 18.6 MiB
+[Stage 124:>                                                        (0 + 2) / 2][Stage 124:============================>                            (1 + 1) / 2]2026-12-03 09:46:43,519 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 125:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:46:47,147 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 19.5 MiB
+[Stage 126:>                                                        (0 + 2) / 2][Stage 126:============================>                            (1 + 1) / 2]2026-12-03 09:46:49,973 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 127:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:46:53,722 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 20.7 MiB
+[Stage 128:>                                                        (0 + 2) / 2][Stage 128:============================>                            (1 + 1) / 2]2026-12-03 09:46:55,870 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 129:>                                                        (0 + 2) / 2][Stage 129:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:46:59,607 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 22.0 MiB
+[Stage 130:>                                                        (0 + 2) / 2][Stage 130:============================>                            (1 + 1) / 2]2026-12-03 09:47:01,469 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 131:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:05,072 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 20.9 MiB
+[Stage 132:>                                                        (0 + 2) / 2][Stage 132:============================>                            (1 + 1) / 2]2026-12-03 09:47:07,262 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 133:>                                                        (0 + 2) / 2][Stage 133:============================>                            (1 + 1) / 2]                                                                                2026-12-03 09:47:10,763 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 21.2 MiB
+[Stage 134:>                                                        (0 + 2) / 2][Stage 134:============================>                            (1 + 1) / 2]2026-12-03 09:47:12,663 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 2.2 MiB
+[Stage 135:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:16,466 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 17.6 MiB
+[Stage 136:>                                                        (0 + 2) / 2][Stage 136:============================>                            (1 + 1) / 2]2026-12-03 09:47:18,194 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1879.4 KiB
+[Stage 137:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:21,400 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 13.3 MiB
+[Stage 138:>                                                        (0 + 2) / 2][Stage 138:============================>                            (1 + 1) / 2]2026-12-03 09:47:22,558 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1393.2 KiB
+[Stage 139:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:25,064 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 12.0 MiB
+[Stage 140:>                                                        (0 + 2) / 2][Stage 140:============================>                            (1 + 1) / 2]2026-12-03 09:47:25,902 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 1209.6 KiB
+[Stage 141:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:27,923 WARN scheduler.DAGScheduler: Broadcasting large task binary with size 4.3 MiB
+[Stage 143:>                                                        (0 + 2) / 2]                                                                                2026-12-03 09:47:39,009 WARN scheduler.TaskSetManager: Stage 158 contains a task of very large size (7329 KiB). The maximum recommended task size is 1000 KiB.
+[Stage 160:>                                                        (0 + 1) / 1]                                                                                [info] train=7178 val=4095
+[tune] candidates={'numTrees': 50, 'maxDepth': 8, 'maxBins': 64, 'seed': 42}
+       val_rmse=12.6804
+[tune] candidates={'numTrees': 100, 'maxDepth': 10, 'maxBins': 64, 'seed': 42}
+       val_rmse=12.3639
+[tune] candidates={'numTrees': 150, 'maxDepth': 12, 'maxBins': 64, 'seed': 42}
+       val_rmse=12.2673
+[ok] best_params={'numTrees': 150, 'maxDepth': 12, 'maxBins': 64, 'seed': 42} val_rmse=12.2673
+[ok] model -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/model/rf_pipeline
+[ok] params -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/model/best_params.json
+[02_train_random_forest] rc=0
+
+######## 03_evaluate_model 2026-12-03 09:47:43 ########
+2026-12-03 09:47:45,059 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:47:45,060 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:47:45,512 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                Traceback (most recent call last):
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 437, in dumps
+    return cloudpickle.dumps(obj, pickle_protocol)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 73, in dumps
+    cp.dump(obj)
+    ~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 563, in dump
+    return Pickler.dump(self, obj)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 653, in reducer_override
+    return self._function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 526, in _function_reduce
+    return self._dynamic_function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 507, in _dynamic_function_reduce
+    state = _function_getstate(func)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 157, in _function_getstate
+    f_globals_ref = _extract_code_globals(func.__code__)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle.py", line 236, in _extract_code_globals
+    out_names = {names[oparg] for _, oparg in _walk_global_ops(co)}
+                 ~~~~~^^^^^^^
+IndexError: tuple index out of range
+when serializing type reconstructor
+when serializing type object
+when serializing function reconstructor
+when serializing function object
+when serializing tuple item 0
+Traceback (most recent call last):
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 437, in dumps
+    return cloudpickle.dumps(obj, pickle_protocol)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 73, in dumps
+    cp.dump(obj)
+    ~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 563, in dump
+    return Pickler.dump(self, obj)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 653, in reducer_override
+    return self._function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 526, in _function_reduce
+    return self._dynamic_function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 507, in _dynamic_function_reduce
+    state = _function_getstate(func)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 157, in _function_getstate
+    f_globals_ref = _extract_code_globals(func.__code__)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle.py", line 236, in _extract_code_globals
+    out_names = {names[oparg] for _, oparg in _walk_global_ops(co)}
+                 ~~~~~^^^^^^^
+IndexError: tuple index out of range
+when serializing type reconstructor
+when serializing type object
+when serializing function reconstructor
+when serializing function object
+when serializing tuple item 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/random_forest/03_evaluate_model.py", line 136, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/random_forest/03_evaluate_model.py", line 75, in main
+    model = PipelineModel.load(file_uri(PIPELINE_PATH))
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/util.py", line 332, in load
+    return cls.read().load(path)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/pipeline.py", line 256, in load
+    metadata = DefaultParamsReader.loadMetadata(path, self.sc)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/util.py", line 525, in loadMetadata
+    metadataStr = sc.textFile(metadataPath, 1).first()
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 1588, in first
+    rs = self.take(1)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 1568, in take
+    res = self.context.runJob(self, takeUpToNumLeft, p)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/context.py", line 1227, in runJob
+    sock_info = self._jvm.PythonRDD.runJob(self._jsc.sc(), mappedRDD._jrdd, partitions)
+                                                           ^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2951, in _jrdd
+    wrapped_func = _wrap_function(self.ctx, self.func, self._prev_jrdd_deserializer,
+                                  self._jrdd_deserializer, profiler)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2830, in _wrap_function
+    pickled_command, broadcast_vars, env, includes = _prepare_for_python_RDD(sc, command)
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2816, in _prepare_for_python_RDD
+    pickled_command = ser.dumps(command)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 447, in dumps
+    raise pickle.PicklingError(msg)
+_pickle.PicklingError: Could not serialize object: IndexError: tuple index out of range
+[03_evaluate_model] rc=1
+
+######## 04_predict_aqi 2026-12-03 09:47:50 ########
+2026-12-03 09:47:51,582 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:47:51,583 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:47:52,057 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Traceback (most recent call last):
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 437, in dumps
+    return cloudpickle.dumps(obj, pickle_protocol)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 73, in dumps
+    cp.dump(obj)
+    ~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 563, in dump
+    return Pickler.dump(self, obj)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 653, in reducer_override
+    return self._function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 526, in _function_reduce
+    return self._dynamic_function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 507, in _dynamic_function_reduce
+    state = _function_getstate(func)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 157, in _function_getstate
+    f_globals_ref = _extract_code_globals(func.__code__)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle.py", line 236, in _extract_code_globals
+    out_names = {names[oparg] for _, oparg in _walk_global_ops(co)}
+                 ~~~~~^^^^^^^
+IndexError: tuple index out of range
+when serializing type reconstructor
+when serializing type object
+when serializing function reconstructor
+when serializing function object
+when serializing tuple item 0
+Traceback (most recent call last):
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 437, in dumps
+    return cloudpickle.dumps(obj, pickle_protocol)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 73, in dumps
+    cp.dump(obj)
+    ~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 563, in dump
+    return Pickler.dump(self, obj)
+           ~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 653, in reducer_override
+    return self._function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 526, in _function_reduce
+    return self._dynamic_function_reduce(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 507, in _dynamic_function_reduce
+    state = _function_getstate(func)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle_fast.py", line 157, in _function_getstate
+    f_globals_ref = _extract_code_globals(func.__code__)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/cloudpickle/cloudpickle.py", line 236, in _extract_code_globals
+    out_names = {names[oparg] for _, oparg in _walk_global_ops(co)}
+                 ~~~~~^^^^^^^
+IndexError: tuple index out of range
+when serializing type reconstructor
+when serializing type object
+when serializing function reconstructor
+when serializing function object
+when serializing tuple item 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/random_forest/04_predict_aqi.py", line 367, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/random_forest/04_predict_aqi.py", line 317, in main
+    model = PipelineModel.load(file_uri(PIPELINE_PATH))
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/util.py", line 332, in load
+    return cls.read().load(path)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/pipeline.py", line 256, in load
+    metadata = DefaultParamsReader.loadMetadata(path, self.sc)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/ml/util.py", line 525, in loadMetadata
+    metadataStr = sc.textFile(metadataPath, 1).first()
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 1588, in first
+    rs = self.take(1)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 1568, in take
+    res = self.context.runJob(self, takeUpToNumLeft, p)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/context.py", line 1227, in runJob
+    sock_info = self._jvm.PythonRDD.runJob(self._jsc.sc(), mappedRDD._jrdd, partitions)
+                                                           ^^^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2951, in _jrdd
+    wrapped_func = _wrap_function(self.ctx, self.func, self._prev_jrdd_deserializer,
+                                  self._jrdd_deserializer, profiler)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2830, in _wrap_function
+    pickled_command, broadcast_vars, env, includes = _prepare_for_python_RDD(sc, command)
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/rdd.py", line 2816, in _prepare_for_python_RDD
+    pickled_command = ser.dumps(command)
+  File "/home/hlj/.local/lib/python3.14/site-packages/pyspark/serializers.py", line 447, in dumps
+    raise pickle.PicklingError(msg)
+_pickle.PicklingError: Could not serialize object: IndexError: tuple index out of range
+[04_predict_aqi] rc=1
+
+######## 05_baseline_linear_regression 2026-12-03 09:47:56 ########
+2026-12-03 09:47:57,735 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:47:57,737 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:47:58,200 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[info] train=7178 val=4095 test=4068
+[tune] regParam=0.01  val_rmse=13.7983
+[tune] regParam=0.1   val_rmse=13.7866
+[tune] regParam=1.0   val_rmse=13.5646
+[ok] 选中 regParam=1.0（val_rmse=13.5646）
+[test] RMSE=14.3606 MAE=10.0059 R2=0.7271
+[ok] metrics -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/lr_metrics.csv
+[ok] params  -> /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/src/modeling/results/random_forest/lr_best_param.json
+[05_baseline_linear_regression] rc=0
+
+===== R6 结束 2026-12-03 09:48:10 =====
+--- model_metrics.csv ---
+split,model,rmse,mae,r2
+train,random_forest,6.798864456275386,4.9680614670484555,0.9369063716833932
+train,baseline_lag1,17.16337319044621,11.253312624597035,0.5979148552326266
+val,random_forest,6.864301559472332,5.144806738767513,0.9247883296147364
+val,baseline_lag1,15.956947353980164,10.983003160783682,0.5935640178305561
+test,random_forest,14.35322166308738,9.515589629658283,0.7274116797288952
+test,baseline_lag1,17.927835664936392,12.37662145587186,0.574730550644815
+--- lr_metrics.csv ---
+﻿model,reg_param,max_iter,standardization,select_rmse,test_rmse,test_mae,test_r2,train_rows,test_rows,fit_seconds
+linear_regression,1.0,200,True,13.5646,14.3606,10.0059,0.7271,11273,4068,0.9

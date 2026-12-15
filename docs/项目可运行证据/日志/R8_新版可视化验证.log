@@ -1,0 +1,27 @@
+===== R8 新版可视化验证 2026-12-07 18:28:08 =====
+健康检查: 200
+
+--- 接口 ---
+/api/health                            200       21 ms       138 B
+/api/dashboard/overview                200     1850 ms      1485 B
+/api/dashboard/trend                   200      191 ms      1073 B
+/api/dashboard/provinces               200        3 ms      8032 B
+/api/dashboard/cities                  200       80 ms      3072 B
+/api/dashboard/city/北京             200       32 ms      1459 B
+/api/dashboard/seasons                 200       25 ms      2230 B
+/api/dashboard/pollutant_summary       200       11 ms      1107 B
+/api/kmeans/eval                       200       11 ms       828 B
+/api/kmeans/profile                    200       15 ms      1146 B
+/api/prediction/eval                   200       35 ms      1775 B
+
+--- 页面 ---
+/                      200        8 ms      5921 B
+/dashboard             200       10 ms      9696 B
+/chinaMap              200       25 ms     17909 B
+/chinaCity/北京      200     2526 ms     10144 B
+/cityCompare           200       11 ms      7386 B
+/analPred              200        8 ms      5058 B
+/kmeans                200        8 ms      2006 B
+/seasonCompare         200        8 ms      3270 B
+/today                 200     2303 ms     19809 B
+===== 结束 2026-12-07 18:28:19 =====

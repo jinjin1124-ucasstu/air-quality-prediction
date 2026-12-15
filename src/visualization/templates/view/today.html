@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="/css/today.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <h1 class="title">实时天气</h1>
+        <div class="back">
+            <a href="/chinaMap">返回</a>
+        </div>
+    </header>
+    <!-- 显示城市：沈阳 -->
+    <!-- 油表图 -->
+    <!-- 一周天气预报 -->
+    <!-- AQI、最高温、最低温、昼夜温差 -->
+
+    <section class="mainbox">
+        <div class="colnum1">
+            <div class="top_left box">
+                <h2 class="small_title">今日信息</h2>
+                <div class="today_info">
+                    <div class="info public">
+                        <h1 style="color: brown;">{{ parameter.city }}</h1>
+                        {% set time_parts = (parameter.time or '—').split(' ') %}
+                        <div class="datetime">
+                            <span class="date">{{ time_parts[0] }}</span>
+                            {% if time_parts|length > 1 %}
+                            <span class="divider"></span>
+                            <span class="time">{{ time_parts[1] }}</span>
+                            {% endif %}
+                        </div>
+                        <h1>{{ parameter.temp }}°C</h1>
+                        <h3>{{ parameter.rain }}</h3>
+                        <h3 style="color: rgb(118, 27, 79);">{{ parameter.wd }}</h3>
+                    </div>
+                    <div class="quality public">
+                        <h2>实时空气质量</h2>
+                        <h1 class="
+                            {% if parameter.aqi is none or parameter.aqi|int <= 0 %}gray
+                            {% elif parameter.aqi|int <= 50 %}best
+                            {% elif parameter.aqi|int <= 100 %}better
+                            {% elif parameter.aqi|int <= 150 %}mild
+                            {% elif parameter.aqi|int <= 200 %}middle
+                            {% elif parameter.aqi|int <= 300 %}severe
+                            {% else %}serious
+                            {% endif %}">{{ parameter.quality }}</h1>
+                        <div class="quality-meta">
+                            <div class="meta-row">
+                                <span class="label">数据来源</span>
+                                <span class="value">{{ parameter.source or '数据库快照' }}</span>
+                            </div>
+                            {% if parameter.station_source %}
+                            <div class="meta-row">
+                                <span class="label">站点数据</span>
+                                <span class="value">{{ parameter.station_source }}</span>
+                            </div>
+                            {% endif %}
+                            <div class="meta-row">
+                                <span class="label">地图服务</span>
+                                <span class="value">高德地图</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="oil"></div>
+                    <input id="aqi" value="{{ parameter.aqi }}"  hidden>
+                </div>
+            </div>
+            <div class="bottom_left box">
+                <h2 class="small_title">
+                    城市实时数据{% if parameter.station_rows %}（{{ parameter.station_rows|length }} 个国控站点）{% endif %}
+                </h2>
+                <div class="table">
+                    <ul class="col">
+                        <li class="address">监测点</li>
+                        <li>AQI</li>
+                        <li class="rank">质量等级</li>
+                        <li class="pm">PM2.5</li>
+                        <li>PM10</li>
+                        <li class="co">CO</li>
+                        <li>NO2</li>
+                        <li>O3</li>
+                        <li>SO2</li>
+                        <li class="object">首要污染物</li>
+                    </ul>
+                    <div class="rows">
+                        {% set display_rows = parameter.station_rows if parameter.station_rows else parameter.rows %}
+                        {% for item in display_rows %}
+                        <ul class="row">
+                            <li class="address" title="{{ item.pointname }}">{{item.pointname}}</li>
+                            <li class="aqi">{{ item.aqi if item.aqi is not none else '—' }}</li>
+                            <li class="rank
+                                {% if item.aqi is none or item.aqi|int <= 0 %} gray
+                                {% elif item.aqi|int <= 50 %} best
+                                {% elif item.aqi|int <= 100 %} better
+                                {% elif item.aqi|int <= 150 %} mild
+                                {% elif item.aqi|int <= 200 %} middle
+                                {% elif item.aqi|int <= 300 %} severe
+                                {% else %} serious
+                                {% endif %}">
+                                {{ item.quality or '—' }}
+                            </li>
+                            <li class="pm">{{ item.pm2_5 if item.pm2_5 is not none else '—' }}</li>
+                            <li>{{ item.pm10 if item.pm10 is not none else '—' }}</li>
+                            <li class="co">{{ item.co | float | round(1) if item.co is not none else '—' }}</li>
+                            <li>{{ item.no2 if item.no2 is not none else '—' }}</li>
+                            <li>{{ item.o3 if item.o3 is not none else '—' }}</li>
+                            <li>{{ item.so2 if item.so2 is not none else '—' }}</li>
+                            <li class="object">{{ item.primary_pollutant or '—' }}</li>
+                        </ul>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="colnum2">
+            <div class="context">
+                <div class="bg_header">
+                    <div class="bg_title">实时检测地图</div>
+                </div>
+                <div class="map box">
+                    <div id="container"></div>
+                </div>
+                <!-- <div class="bg_bottom"></div> -->
+            </div>
+            <div class="weather">
+                <div class="temp box">
+                    <h2 class="small_title">最近一周温度变化</h2>
+                    <div class="chart templine"></div>
+                </div>
+                <div class="pie box">
+                    <h2 class="small_title">未来一周天气情况分布</h2>
+                    <div class="chart"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <input id="weatherData" value="{{ parameter.data }}" hidden="hidden">
+    <script>
+        window.__STATION_ROWS__ = {{ ((parameter.station_rows if parameter.station_rows else parameter.rows) or []) | tojson }};
+    </script>
+    <div class="down" style="z-index: -1;"></div>
+</body>
+<script src="/js/flexible.js"></script>
+<script src="/js/echarts.min.js"></script>
+<script src="/js/china.js"></script>
+<script src="/js/jquery-3.7.1.js"></script>
+<!-- <script type="text/javascript">
+    window._AMapSecurityConfig = {
+        securityJsCode: '1b942f51c74993c05ee7ddc65d2e7c06',
+    }
+</script> -->
+<script type="text/javascript" src="https://webapi.amap.com/maps?v=1.4.15&key=GW4BZ-73K3Q-KKD5R-2ZOHO-BJZUH-G3FNI"></script>
+<script src="/js/today.js"></script>
+<script>
+    (function () {
+        let charts = document.querySelector(".oil");
+        let myChart = echarts.init(charts);
+        let aqi = $("#aqi").val();
+        let option = {
+            tooltip: {
+                formatter: "{a} {b} : {c}"
+            },
+            series: [{
+                name: '今日空气质量AQI',
+                type: 'gauge',
+                radius: '90%',
+                max: 500,  // 设置最大值
+                splitNumber: 5,  // 设置划分的段数
+                detail: {
+                    formatter: '{value}',
+                    textStyle: {
+                        color: '#ffffff',
+                        fontSize: 20,
+                        fontWeight:700
+                    }
+                },
+                data: [{
+                    value: aqi,
+                }],
+                axisLine: {
+                    show: true,
+                    lineStyle: {
+                        color: [
+                            [0.1, '#1bb624'],   // 0%-10%段的颜色
+                            [0.2, '#a4b217'],   // 10%-20%段的颜色
+                            [0.3, '#b66e1c'],   // 20%-30%段的颜色
+                            [0.4, '#ab0a0a'],   // 30%-40%段的颜色
+                            [0.6, '#8a2aa3'],   // 40%-60%段的颜色
+                            [1, '#3d054d'],     // 80%-100%段的颜色
+                        ],
+                        width: 20  // 调整刻度线宽度
+                    }
+                },
+                axisTick: {
+                    length: 25,  // 刻度线长度
+                    lineStyle: {
+                        color: 'auto'
+                    }
+                },
+                splitLine: {
+                    length: 20
+                },
+                axisLabel: {
+                    color: 'gray'  // 设置刻度显示的数字颜色
+                },
+            }]
+        };
+        myChart.setOption(option);
+        window.addEventListener("resize", function () {
+            myChart.resize();
+        });
+    })();
+</script>

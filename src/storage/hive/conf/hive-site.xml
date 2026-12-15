@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  Hive 3.1.3 单机 Docker 配置（挂载到容器 HIVE_CUSTOM_CONF_DIR，由 entrypoint 软链进 /opt/hive/conf）
+
+  1. 元数据库（metastore）放 MySQL，不用容器内自带的 Derby：
+     Derby 是容器内的嵌入式库，容器一删，表定义/分区清单全丢，下次演示要重新建表灌数；
+     换成 MySQL 后，表结构存在宿主机上，容器删了重建，SHOW TABLES 立刻能看到。
+     MySQL 只是"记目录"，数据文件仍然在 /data/hive/warehouse。
+  2. 仓库目录落到挂载卷，容器删了数据还在。
+  3. 执行引擎用 MapReduce（容器里没有 YARN，Tez 跑不起来）。
+  4. 关闭统计信息自动收集，导入千万行时明显更快。
+-->
+<configuration>
+
+  <!-- ================= 元数据库：MySQL ================= -->
+  <property>
+    <name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:mysql://host.docker.internal:3306/hive_metastore?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Asia/Shanghai&amp;characterEncoding=utf8</value>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionDriverName</name>
+    <value>com.mysql.cj.jdbc.Driver</value>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionUserName</name>
+    <value>hive</value>
+  </property>
+
+  <property>
+    <name>javax.jdo.option.ConnectionPassword</name>
+    <value>hive123</value>
+  </property>
+
+  <!-- 不校验 metastore schema 版本，避免 Hive 小版本之间的版本号差异导致启动失败 -->
+  <property>
+    <name>hive.metastore.schema.verification</name>
+    <value>false</value>
+  </property>
+
+  <!-- ================= 数据仓库目录 ================= -->
+  <property>
+    <name>hive.metastore.warehouse.dir</name>
+    <value>/data/hive/warehouse</value>
+  </property>
+
+  <!-- ================= 执行引擎 ================= -->
+  <property>
+    <name>hive.execution.engine</name>
+    <value>mr</value>
+  </property>
+
+  <property>
+    <name>hive.exec.mode.local.auto</name>
+    <value>true</value>
+  </property>
+
+  <!-- ================= 其它 ================= -->
+  <property>
+    <name>hive.server2.enable.doAs</name>
+    <value>false</value>
+  </property>
+
+  <property>
+    <name>hive.stats.autogather</name>
+    <value>false</value>
+  </property>
+
+  <property>
+    <name>hive.support.concurrency</name>
+    <value>false</value>
+  </property>
+
+</configuration>

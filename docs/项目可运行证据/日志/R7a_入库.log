@@ -1,0 +1,112 @@
+===== R7a 入库 开始 2026-12-03 09:50:28 =====
+
+######## 1) 城市日宽表（从 DWD 聚合）09:50:28 ########
+2026-12-03 09:50:29,178 WARN util.Utils: Your hostname, LAPTOP-0OVQ6BB5 resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+2026-12-03 09:50:29,179 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-03 09:50:29,640 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 4:>                                                          (0 + 4) / 4][Stage 4:=============================>                             (2 + 2) / 4][Stage 4:============================================>              (3 + 1) / 4]                                                                                [Stage 10:>                                                         (0 + 4) / 4][Stage 10:=============================>                            (2 + 2) / 4][Stage 10:===========================================>              (3 + 1) / 4][Stage 12:==============================================>           (4 + 1) / 5]                                                                                [Stage 13:>                                                         (0 + 4) / 4][Stage 13:==============>                                           (1 + 3) / 4][Stage 13:=============================>                            (2 + 2) / 4][Stage 15:==============================================>           (4 + 1) / 5][Stage 18:>                                                         (0 + 4) / 4]                                                                                DWD 行数: 176479992
+城市×日 行数: 498567
++------+----------+---+-----+-----+----+----+----+-----+-----------------+
+|city  |dt        |aqi|pm2_5|pm10 |so2 |no2 |o3  |co   |primary_pollutant|
++------+----------+---+-----+-----+----+----+----+-----+-----------------+
+|七台河|2022-01-01|48 |33.5 |42.7 |16.3|28.6|52.7|0.819|无               |
+|三亚  |2022-01-01|32 |15.2 |29.6 |3.8 |7.8 |85.0|0.501|无               |
+|三明  |2022-01-01|60 |42.5 |56.6 |11.2|32.6|33.5|1.1  |PM2.5            |
+|三门峡|2022-01-01|122|92.0 |119.9|14.7|58.3|23.5|1.431|PM2.5            |
+|上海  |2022-01-01|35 |17.3 |34.4 |5.2 |52.1|35.3|0.69 |无               |
++------+----------+---+-----+-----+----+----+----+-----+-----------------+
+only showing top 5 rows
+
+写出: /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/results/city_day.parquet
+CITY_DAY_DONE
+[city_day] rc=0
+
+######## 2) 宽表灌 MySQL（49.9 万行）09:51:01 ########
+[1/5] 读取宽表
+      498,567 行，列：['city', 'dt', 'aqi', 'pm2_5', 'pm10', 'so2', 'no2', 'o3', 'co', 'primary_pollutant']
+[2/5] 补经纬度
+      缺坐标 0 行（0 个城市）
+[3/5] 生成 cityId（按城市名排序，1..N）
+      城市 342 个
+[4/5] 建表 + 导入
+      索引已建
+[5/5] 校验
+      行数=498,567  城市=342  时间范围=2022-01-01 ~ 2025-12-31
+      抽样： (('北京', datetime.date(2022, 1, 1), 51, 'NO2'), ('北京', datetime.date(2022, 1, 2), 28, '无'), ('北京', datetime.date(2022, 1, 3), 49, '无'))
+CITY_DAY_LOADED
+[wide_table] rc=0
+
+######## 3) 星型模型（2024 Q1 1045.7 万行）09:51:12 ########
+[1/7] 读取 /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2024.parquet
+      取 1~3 月，共 10,456,992 行
+[2/7] 执行建表脚本 schema.sql，并删除旧索引
+[3/7] 清空 fact_air_quality / dim_city
+[4/7] 写入维度表
+      城市 342 个，日期 91 天
+[5/7] 生成 TSV 并批量导入
+      LOAD DATA 完成，耗时 32.6s
+[6/7] 建索引（千万行约 1~2 分钟）
+      索引完成，耗时 60.5s
+[7/7] 校验
+      dim_city = 342 行
+      dim_date = 91 行
+      fact_air_quality = 10,456,992 行
+      本次写入 = 10,456,992 行
+
+总耗时 2.1 分钟
+[star_schema] rc=0
+
+######## 4) 结果表（聚类 / 模型 / 预测）09:53:20 ########
+=== 装载 KMeans 结果表 ===
+evaluation_rows
+7
+city_cluster_rows
+342
+profile_rows
+2
+k	silhouette	wssse
+2	0.4974	1531.2
+3	0.342	1294.78
+4	0.3952	1180.99
+5	0.36	1031.8
+6	0.2939	956.86
+7	0.2903	910.31
+8	0.3206	846.52
+cluster	city_count	avg_aqi	max_aqi
+0	141	39.1	54.99
+1	201	65.52	204.11
+cluster	n
+0	141
+1	201
+city	aqi	cluster
+和田地区	204.1	1
+喀什地区	147.9	1
+阿克苏地区	124.9	1
+克孜勒苏柯尔克孜自治州	123.6	1
+巴音郭楞州	106.5	1
+
+=== 装载预测结果表 ===
+ERROR 2 (HY000) at line 77: File 'aqi_predictions.csv' not found (OS errno 2 - No such file or directory)
+
+=== MySQL 结果表总览 ===
+TABLE_NAME	TABLE_ROWS
+city_quality_data_22_26	495805
+dim_city	342
+dim_date	91
+fact_air_quality	10163630
+kmeans_city_cluster	342
+kmeans_cluster_profile	2
+kmeans_evaluation	7
+model_eval	6
+prediction_result	0
+[result_tables] rc=0
+
+===== R7a 结束 2026-12-03 09:53:20 =====
+city_quality_data_22_26	498567
+fact_air_quality	10456992
+dim_city	342
+kmeans_city_cluster	342
+model_eval	6
+prediction_result	0

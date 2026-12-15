@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="dd9e806c-a778-48a1-bcb3-cfab3418ec99" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/任芳芳工作总结.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/前端页面说明.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/安装与配置.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/庞瑞鑫工作总结.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/总体架构设计.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/数据使用说明.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/环节一二交接说明.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/环节三：kmeans算法.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/环节三：随机森林算法.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/目录结构.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/赵艺阳工作总结.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/进度与分工.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/随机森林部分复现文档.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/需求分析.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/项目介绍.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README/高美暄工作总结.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/hive_运行日志.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/hive_运行结果摘要.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/make_figures.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/总体架构设计.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/数据说明.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/环节一_清洗报告.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/环节一二交接说明.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/进度与分工.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/随机森林结果/model_eval.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/随机森林结果/prediction_result.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/prediction/需求分析.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/analPred.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/analPred_pred_tab.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/chinaMap.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/cityCompare.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/dashboard.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/kmeans.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/screenshots/kmeans_旧141.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/接口测速.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/接口测速.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/日志/R8_新版可视化验证.log" beforeDir="false" afterPath="$PROJECT_DIR$/docs/项目可运行证据/日志/R8_新版可视化验证.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目可运行证据/项目整体跑通日志.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/项目文件清单.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_csv/.part-00000-ecdfe7dc-2a6d-4c74-9c7c-f7ca4856cb84-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_csv/part-00000-ecdfe7dc-2a6d-4c74-9c7c-f7ca4856cb84-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_parquet/.part-00000-1ce8b926-5443-4f6d-8871-28f99b90ab47-c000.snappy.orc.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_cluster_profile_parquet/part-00000-1ce8b926-5443-4f6d-8871-28f99b90ab47-c000.snappy.orc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_csv/.part-00000-4d242d4f-c990-4ae3-bb82-b6cff98c19e4-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_csv/part-00000-4d242d4f-c990-4ae3-bb82-b6cff98c19e4-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_parquet/.part-00000-ea6837fd-5fec-4cf2-b425-2b88ffc9f661-c000.snappy.orc.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_clustering_evaluation_parquet/part-00000-ea6837fd-5fec-4cf2-b425-2b88ffc9f661-c000.snappy.orc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_csv/.part-00000-9d1009a1-8c91-4e1a-996e-1871a1a104d3-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_csv/part-00000-9d1009a1-8c91-4e1a-996e-1871a1a104d3-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_parquet/.part-00000-ccb9b4db-1d79-4a6d-ab9e-3a3ae4b0de95-c000.snappy.orc.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_clustering_parquet/part-00000-ccb9b4db-1d79-4a6d-ab9e-3a3ae4b0de95-c000.snappy.orc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_csv/.part-00000-361b5289-ac8d-4a21-a025-7dabadb983a6-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_csv/part-00000-361b5289-ac8d-4a21-a025-7dabadb983a6-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_parquet/.part-00000-f2c09db1-8337-4d26-8395-27b0ac026274-c000.snappy.orc.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/clustering/city_pollution_features_parquet/part-00000-f2c09db1-8337-4d26-8395-27b0ac026274-c000.snappy.orc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_csv/.part-00000-b0c27004-b657-4c13-abe5-b45836034c09-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_csv/part-00000-b0c27004-b657-4c13-abe5-b45836034c09-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_parquet/.part-00000-a1591def-3114-48d3-9777-1b3b993e99df-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/pollutant_statistics/pollutant_statistics_parquet/part-00000-a1591def-3114-48d3-9777-1b3b993e99df-c000.snappy.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_csv/.part-00000-4ba0c502-ae19-45b3-b743-b089bdaa36eb-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_csv/part-00000-4ba0c502-ae19-45b3-b743-b089bdaa36eb-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_parquet/.part-00000-d3df3208-7a2e-4525-bcea-67faa4cbac2d-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/ranking/city_aqi_annual_ranking_parquet/part-00000-d3df3208-7a2e-4525-bcea-67faa4cbac2d-c000.snappy.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_csv/.part-00000-6d685382-df09-4de3-bb1c-ec5e2a2831a3-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_csv/part-00000-6d685382-df09-4de3-bb1c-ec5e2a2831a3-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_parquet/.part-00000-b7fd271d-9ec7-421b-8688-635b2c34e0b1-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_monthly_trend_parquet/part-00000-b7fd271d-9ec7-421b-8688-635b2c34e0b1-c000.snappy.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_csv/.part-00000-878b219e-0ddd-41a6-8201-dbfd736c20b3-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_csv/part-00000-878b219e-0ddd-41a6-8201-dbfd736c20b3-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_parquet/.part-00000-f45d88f6-ee03-4899-be2f-4379f15f67b9-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_analysis_parquet/part-00000-f45d88f6-ee03-4899-be2f-4379f15f67b9-c000.snappy.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_csv/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_csv/.part-00000-1be2f63e-8bfd-49b3-8abf-3676ddabb109-c000.csv.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_csv/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_csv/part-00000-1be2f63e-8bfd-49b3-8abf-3676ddabb109-c000.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_parquet/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_parquet/.part-00000-020aac3d-8f07-4985-b0dd-b7fc6fb2c3de-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_parquet/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/airdata/src/results/trend/aqi_seasonal_four_year_parquet/part-00000-020aac3d-8f07-4985-b0dd-b7fc6fb2c3de-c000.snappy.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/metadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/metadata/.part-00000.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/metadata/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/0_StringIndexer_bd0c964c27c1/metadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/0_StringIndexer_bd0c964c27c1/metadata/.part-00000.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/0_StringIndexer_bd0c964c27c1/metadata/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/1_OneHotEncoder_cf1c6b9fe976/metadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/1_OneHotEncoder_cf1c6b9fe976/metadata/.part-00000.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/1_OneHotEncoder_cf1c6b9fe976/metadata/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/2_VectorAssembler_9f376f27e383/metadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/2_VectorAssembler_9f376f27e383/metadata/.part-00000.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/2_VectorAssembler_9f376f27e383/metadata/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/metadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/metadata/.part-00000.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/metadata/_SUCCESS" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/treesMetadata/._SUCCESS.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/treesMetadata/.part-00000-b55bcefa-5e98-4f4b-9ed8-b82de04e127a-c000.snappy.parquet.crc" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modeling/results/random_forest/model/rf_pipeline/stages/3_RandomForestRegressor_d3b9f89599d1/treesMetadata/_SUCCESS" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.57052107408392" />
+      <entry key="MS500" value="3.2536076949973705" />
+      <entry key="S2" value="4.421195296077163" />
+      <entry key="S5" value="4.753592900649028" />
+      <entry key="S10" value="4.874152316208564" />
+      <entry key="S30" value="4.957453689575461" />
+      <entry key="S60" value="4.983762402059792" />
+      <entry key="M2" value="5.132346918136309" />
+      <entry key="M5" value="6.051129006491754" />
+      <entry key="M10" value="7.052639539449987" />
+      <entry key="M15" value="7.569883281708672" />
+      <entry key="M30" value="8.486602549396626" />
+      <entry key="H1" value="10.572950581925435" />
+      <entry key="H2" value="14.154537916244532" />
+      <entry key="H4" value="18.749012974944886" />
+      <entry key="D1" value="33.44078734261293" />
+      <entry key="W1" value="39.73055324132168" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9741239368778162" />
+      <entry key="MS500" value="3.051472678606095" />
+      <entry key="S2" value="4.355301402515214" />
+      <entry key="S5" value="4.725354122199306" />
+      <entry key="S10" value="4.859685323360764" />
+      <entry key="S30" value="4.952550657897629" />
+      <entry key="S60" value="4.981298460729455" />
+      <entry key="M2" value="5.131083733692103" />
+      <entry key="M5" value="6.050547271234973" />
+      <entry key="M10" value="7.052307005098625" />
+      <entry key="M15" value="7.5696472827579555" />
+      <entry key="M30" value="8.486472763023125" />
+      <entry key="H1" value="10.572874003026095" />
+      <entry key="H2" value="14.154489761653512" />
+      <entry key="H4" value="18.748981725429807" />
+      <entry key="D1" value="33.44077745961882" />
+      <entry key="W1" value="39.730551527429824" />
+    </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LaWAPWKzI7Ct1RdwNihIJQ903l" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.collect_live_aqi.executor": "Run",
+    "Python.make_arch_v2.executor": "Run",
+    "Python.make_er_v3.executor": "Run",
+    "Python.make_figures.executor": "Run",
+    "Python.preprocess_2024.executor": "Run",
+    "Python.preprocess_all.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\hlj\\AppData\\Roaming\\JetBrains\\PyCharm2026.2\\plugins\\Shell Script\\shellcheck.exe",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "E:/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mysql"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\hlj\OneDrive\Desktop\大数据项目\基于Hadoop+Spark+Hive的空气质量预测与可视化系统\README" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.make_figures">
+    <configuration name="03_load_dwd_2021.sql" type="DatabaseScript" editBeforeRun="true" temporary="true" nameIsGenerated="true">
+      <script-file value="$PROJECT_DIR$/src/airdata/sql/dwd/03_load_dwd_2021.sql" />
+      <script-mode>FILE</script-mode>
+      <method v="2" />
+    </configuration>
+    <configuration name="make_arch_v2" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="基于Hadoop+Spark+Hive的空气质量预测与可视化系统" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/docs/report" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/docs/report/make_arch_v2.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="make_er_v3" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="基于Hadoop+Spark+Hive的空气质量预测与可视化系统" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/docs/report" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/docs/report/make_er_v3.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="make_figures" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="基于Hadoop+Spark+Hive的空气质量预测与可视化系统" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/docs/report" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/docs/report/make_figures.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.make_figures" />
+        <item itemvalue="Python.make_er_v3" />
+        <item itemvalue="Python.make_arch_v2" />
+        <item itemvalue="数据库脚本.03_load_dwd_2021.sql" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.11879.98" />
+        <option value="bundled-python-sdk-ebb3072d7bdf-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.11879.98" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="dd9e806c-a778-48a1-bcb3-cfab3418ec99" name="更改" comment="" />
+      <created>1793692514915</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793692514915</updated>
+      <workItem from="1793692515954" duration="355000" />
+      <workItem from="1793692914245" duration="12948000" />
+      <workItem from="1793770537615" duration="756000" />
+      <workItem from="1793863572689" duration="6886000" />
+      <workItem from="1793877357428" duration="1695000" />
+      <workItem from="1794043323998" duration="2163000" />
+      <workItem from="1794790192918" duration="477000" />
+      <workItem from="1794790988643" duration="410000" />
+      <workItem from="1794791450950" duration="2948000" />
+      <workItem from="1794794416597" duration="1191000" />
+      <workItem from="1794800670730" duration="6805000" />
+      <workItem from="1794894121299" duration="10832000" />
+      <workItem from="1795004819018" duration="13464000" />
+      <workItem from="1795056741182" duration="6866000" />
+      <workItem from="1795094876703" duration="144000" />
+      <workItem from="1795145393979" duration="25451000" />
+      <workItem from="1795588601840" duration="226000" />
+      <workItem from="1795588879339" duration="17000" />
+      <workItem from="1795591915825" duration="31000" />
+      <workItem from="1795592928723" duration="5000" />
+      <workItem from="1795592955546" duration="5772000" />
+      <workItem from="1795654878567" duration="4969000" />
+      <workItem from="1796109659859" duration="8436000" />
+      <workItem from="1796293551654" duration="1688000" />
+      <workItem from="1796544190985" duration="5222000" />
+      <workItem from="1796622195509" duration="13000" />
+      <workItem from="1796634962515" duration="18033000" />
+      <workItem from="1796816727571" duration="1000" />
+      <workItem from="1796817868783" duration="447000" />
+      <workItem from="1796864348078" duration="8017000" />
+    </task>
+    <task id="LOCAL-00001" summary="数据使用说明">
+      <option name="closed" value="true" />
+      <created>1793869091058</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793869091058</updated>
+    </task>
+    <task id="LOCAL-00002" summary="数据使用说明">
+      <option name="closed" value="true" />
+      <created>1793869198858</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1793869198858</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="数据使用说明" />
+    <option name="LAST_COMMIT_MESSAGE" value="数据使用说明" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/ch1_2_py$make_figures.coverage" NAME="make_figures 覆盖结果" MODIFIED="1796866278549" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/docs/report" />
+    <SUITE FILE_PATH="coverage/Hadoop_Spark_Hive$make_arch_v2.coverage" NAME="make_arch_v2 覆盖结果" MODIFIED="1795168619950" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/docs/report" />
+    <SUITE FILE_PATH="coverage/README_md$make_er_v3.coverage" NAME="make_er_v3 覆盖结果" MODIFIED="1796648701980" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/docs/report" />
+    <SUITE FILE_PATH="coverage/Hadoop_Spark_Hive$collect_live_aqi.coverage" NAME="collect_live_aqi 覆盖结果" MODIFIED="1793865835354" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/preprocessing" />
+    <SUITE FILE_PATH="coverage/ch1_2_py$make_er_v3.coverage" NAME="make_er_v3 覆盖结果" MODIFIED="1796866250223" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/docs/report" />
+    <SUITE FILE_PATH="coverage/Hadoop_Spark_Hive$preprocess_all.coverage" NAME="preprocess_all 覆盖结果" MODIFIED="1793867208873" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/preprocessing" />
+    <SUITE FILE_PATH="coverage/Hadoop_Spark_Hive$preprocess_2024.coverage" NAME="preprocess_2024 覆盖结果" MODIFIED="1793866230947" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/preprocessing" />
+  </component>
+</project>

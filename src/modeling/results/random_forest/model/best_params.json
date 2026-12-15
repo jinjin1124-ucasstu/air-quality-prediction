@@ -1,0 +1,10 @@
+{
+  "params": {
+    "numTrees": 150,
+    "maxDepth": 12,
+    "maxBins": 64,
+    "seed": 42
+  },
+  "val_rmse": 12.267258523307689,
+  "retrain_with_val": true
+}

@@ -1,0 +1,195 @@
+/* 四季对比页 · 沿用大屏深色科技风格 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { text-decoration: none; }
+li { list-style: none; }
+
+body {
+  background: url(/images/bg.jpg) no-repeat top center;
+  background-size: cover;
+  background-attachment: fixed;
+  /* 视口够高时仍是一屏；高度不足时允许纵向滚动，避免面板被压扁、内容被裁切 */
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.15;
+}
+
+/* 顶部：与大屏一致的标题 + 右侧导航 */
+header {
+  position: relative;
+  flex: 0 0 auto;
+  height: 1.25rem;
+  min-height: 78px;
+  background: url(/images/head_bg.png) no-repeat;
+  background-size: 100% 100%;
+  line-height: 1.2rem;
+}
+header h1 {
+  font-size: 0.475rem;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 2px;
+}
+header .showTime {
+  position: absolute;
+  left: 0.375rem;
+  top: 0;
+  line-height: 0.9375rem;
+  font-family: electronicFont, "Microsoft YaHei", sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.3rem;
+}
+header .rightNavig {
+  position: absolute;
+  width: 1.9rem;
+  height: 100%;
+  right: 0.5rem;
+  top: 0;
+  font-size: 0.225rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+header .rightNavig .item.back .pal { color: #00d4ff; }
+header .rightNavig .item {
+  position: relative;
+  width: 1.5rem;
+  text-align: center;
+  height: 0.35rem;
+  line-height: 0.51rem;
+  margin-bottom: 0.125rem;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color .2s;
+}
+header .rightNavig .item:hover { color: #00d4ff; }
+header .rightNavig .item.active { color: #00d4ff; }
+header .rightNavig .item .palB {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #00d4ff;
+  transform: translateX(-50%);
+  transition: width .2s;
+}
+header .rightNavig .item.active .palB,
+header .rightNavig .item:hover .palB { width: 80%; }
+
+/* 主体三栏：压缩到一屏内完整显示 */
+.mainbox {
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px 16px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.column { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+/* 面板不允许被压到小于内容高度，否则文字溢出、图表被裁切 */
+.column .panel { min-height: 165px; }
+.column.left, .column.right { width: 28%; }
+.column.center { flex: 1; }
+
+.panel {
+  position: relative;
+  background: rgba(13, 27, 54, .55);
+  border: 1px solid rgba(101, 164, 235, .35);
+  box-shadow: inset 0 0 30px rgba(0, 120, 255, .12);
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+}
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 10px;
+  border-color: #00d4ff;
+  border-style: solid;
+}
+.panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.panel h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  padding: 2px 0 6px;
+  border-bottom: 1px solid rgba(101, 164, 235, .25);
+  margin-bottom: 6px;
+  flex: 0 0 auto;
+}
+.panel h2 small { color: #7fa8d8; font-size: 12px; font-weight: 400; margin-left: 8px; }
+.panel .chart { flex: 1; min-height: 90px; width: 100%; }
+
+/* KPI 卡片行 */
+.kpi-row { display: flex; gap: 12px; flex: 0 0 auto; margin: 10px 20px 0; }
+.kpi {
+  flex: 1;
+  position: relative;
+  background: rgba(13, 27, 54, .55);
+  border: 1px solid rgba(101, 164, 235, .35);
+  padding: 9px 10px;
+  text-align: center;
+}
+.kpi .num {
+  font-family: electronicFont, "Microsoft YaHei", sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  background: linear-gradient(180deg, #00f2fe 10%, #4facfe 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.kpi .num.warn { background: linear-gradient(180deg, #ffb64d 10%, #ff6b6b 90%); -webkit-background-clip: text; background-clip: text; }
+.kpi .label { font-size: 14px; color: #9db8dc; margin-top: 6px; }
+
+/* 说明列表（结论 / 口径说明共用，字号放大便于投屏阅读） */
+/* 结论文字最多，给足最小高度，避免小视口下溢出被裁切 */
+.notes-panel { min-height: 245px; }
+.notes { font-size: 18px; color: #b9cde8; line-height: 1.55; padding: 2px 2px; }
+.notes li { padding-left: 20px; position: relative; margin-bottom: 10px; }
+.notes li::before {
+  content: ""; position: absolute; left: 0; top: .6em;
+  width: 8px; height: 8px; background: #00d4ff; transform: rotate(45deg);
+}
+.notes b { color: #00f2fe; font-weight: 600; }
+.notes .dim { color: #7fa8d8; font-size: 16px; }
+
+/* 结论 / 口径说明两块面板的标题同步放大；兼容模板缓存下的旧 HTML */
+.notes-panel h2,
+.column.center > .panel:last-child h2,
+.column.right > .panel:last-child h2 { font-size: 21px; padding-bottom: 8px; }
+.notes-panel h2 small,
+.column.center > .panel:last-child h2 small,
+.column.right > .panel:last-child h2 small { font-size: 15px; }
+
+/* 排名条 */
+.rank-list { display: flex; flex-direction: column; gap: 9px; padding: 6px 4px; }
+.rank-item { display: flex; align-items: center; font-size: 14px; }
+.rank-item .pos {
+  width: 23px; height: 23px; line-height: 23px; text-align: center;
+  background: rgba(0, 212, 255, .18); color: #00d4ff;
+  border-radius: 50%; margin-right: 12px; font-weight: 700;
+}
+.rank-item .name { width: 48px; color: #dbe8f8; }
+.rank-item .bar {
+  flex: 1; height: 12px; background: rgba(101, 164, 235, .15);
+  border-radius: 6px; overflow: hidden; margin: 0 12px;
+}
+.rank-item .bar i {
+  display: block; height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+}
+.rank-item .val { width: 52px; text-align: right; color: #fff; font-weight: 600; }
+
+.loading, .err { color: #9db8dc; font-size: 15px; padding: 40px 10px; text-align: center; }
+.err { color: #ff8f8f; }
+
+@media (max-width: 1100px) {
+  .column.left, .column.right { width: 30%; }
+  header .rightNavig { right: .3rem; width: 8.6rem; }
+}

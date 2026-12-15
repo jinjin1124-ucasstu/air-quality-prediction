@@ -1,0 +1,393 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+/* 声明字体*/
+@font-face {
+  font-family: electronicFont;
+  src: url(/font/DS-DIGIT.TTF);
+}
+header {
+  height: 1.25rem;
+  background: url(/images/today.png) no-repeat;
+  background-size: 100% 100%;
+}
+body {
+  background-color: #22284A;
+  background-size: cover;
+}
+.down {
+  position: absolute;
+  height: 2rem;
+  bottom: 0;
+  width: 100%;
+  background: url(/images/today_bottom.png) no-repeat;
+  background-size: 100% 100%;
+}
+.public {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+header .title {
+  color: white;
+  text-align: center;
+  font-size: 34px;
+}
+header .back {
+  width: 85%;
+  font-size: 30px;
+  text-align: right;
+}
+header .back a {
+  /* 原 0.5rem 上下边距使整页总高超出一屏（13.5rem），收紧后正好装满视口 */
+  margin: 0.1rem 0;
+  color: #508fd7;
+}
+.mainbox {
+  display: flex;
+  position: relative;
+  min-width: 0;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0.125rem 0.2rem 0;
+}
+.mainbox .box {
+  border-radius: 8px;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+  background-color: #181c41;
+  box-shadow: inset 0 0 30px #07417a;
+}
+.mainbox .small_title {
+  height: 0.6rem;
+  color: white;
+  line-height: 0.6rem;
+  text-align: left;
+  font-size: 0.23rem;
+  font-weight: 400;
+}
+.mainbox .colnum1 {
+  width: 40%;
+  height: 12.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mainbox .colnum1 .top_left {
+  width: 98%;
+  height: 35%;
+}
+.mainbox .colnum1 .top_left .today_info {
+  width: 100%;
+  height: 3.5rem;
+  display: flex;
+}
+.mainbox .colnum1 .top_left .today_info .info {
+  padding: 0.25rem 0;
+  width: 28%;
+  height: 100%;
+}
+.mainbox .colnum1 .top_left .today_info .info h1 {
+  font-size: 30px;
+  height: 1rem;
+  color: white;
+  line-height: 0.5rem;
+  font-weight: 700;
+}
+.mainbox .colnum1 .top_left .today_info .info .datetime {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px 0 4px;
+  padding: 3px 11px;
+  border: 1px solid rgba(102, 223, 251, 0.22);
+  border-radius: 4px;
+  background: rgba(13, 139, 189, 0.12);
+  white-space: nowrap;
+}
+.mainbox .colnum1 .top_left .today_info .info .datetime .date {
+  color: #8fc9e8;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
+}
+.mainbox .colnum1 .top_left .today_info .info .datetime .divider {
+  width: 1px;
+  height: 10px;
+  background: rgba(102, 223, 251, 0.28);
+}
+.mainbox .colnum1 .top_left .today_info .info .datetime .time {
+  color: #66dffb;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mainbox .colnum1 .top_left .today_info .info h3 {
+  font-weight: 300;
+  height: 1rem;
+  line-height: 0.5rem;
+  font-size: 18px;
+  color: #969537;
+}
+.mainbox .colnum1 .top_left .today_info .quality {
+  width: 37%;
+  padding: 0.375rem;
+}
+.mainbox .colnum1 .top_left .today_info .quality h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #8e622f;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1 {
+  color: #b4b424;
+  font-size: 34px;
+  line-height: 34px;
+  white-space: nowrap;
+  font-family: electronicFont;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.gray {
+  color: #808080;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.best {
+  color: #00a100;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.better {
+  color: #c3c30f;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.mild {
+  color: #ac6f2a;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.middle {
+  color: #c90d0d;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.severe {
+  color: #a01156;
+}
+.mainbox .colnum1 .top_left .today_info .quality h1.serious {
+  color: #560b17;
+}
+.mainbox .colnum1 .top_left .today_info .quality .quality-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 3px;
+}
+.mainbox .colnum1 .top_left .today_info .quality .quality-meta .meta-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.mainbox .colnum1 .top_left .today_info .quality .quality-meta .label {
+  flex: 0 0 4.5em;
+  color: #5f93ad;
+}
+.mainbox .colnum1 .top_left .today_info .quality .quality-meta .value {
+  color: #b8ecf7;
+}
+.mainbox .colnum1 .top_left .today_info .oil {
+  width: 35%;
+  height: 90%;
+}
+.mainbox .colnum1 .bottom_left {
+  width: 98%;
+  height: 63%;
+  /* 弹性容器：让表格高度跟随父容器，避免固定 rem 累加把列表顶出屏幕 */
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mainbox .colnum1 .bottom_left .table {
+  width: 100%;
+  /* 不再固定 6.8rem：撑满 bottom_left，内部列表可滚动看全部行 */
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mainbox .colnum1 .bottom_left .table li {
+  width: 0.7rem;
+  text-align: center;
+  line-height: 0.5rem;
+  font-size: 15px;
+  color: white;
+  margin-right: 0.03rem;
+  overflow: hidden;
+}
+.mainbox .colnum1 .bottom_left .table .address {
+  width: 1.3rem;
+  white-space: nowrap;
+  color: #3e90f7;
+  overflow: hidden;
+}
+.mainbox .colnum1 .bottom_left .table .aqi {
+  color: #0b9393;
+  font-weight: 700;
+}
+.mainbox .colnum1 .bottom_left .table .rank {
+  width: 0.9rem;
+  min-width: 66px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.mainbox .colnum1 .bottom_left .table .pm {
+  width: 0.8rem;
+}
+.mainbox .colnum1 .bottom_left .table .co {
+  width: 0.7rem;
+}
+.mainbox .colnum1 .bottom_left .table .object {
+  width: 1.2rem;
+  color: #0fa397;
+}
+.mainbox .colnum1 .bottom_left .table .col {
+  width: 98%;
+  display: flex;
+}
+.mainbox .colnum1 .bottom_left .table .col li {
+  background-color: #093e79;
+  color: #66dffb;
+  font-weight: 700;
+}
+.mainbox .colnum1 .bottom_left .table .rows {
+  width: 100%;
+  /* 吃掉表头之外的剩余高度：小视口下自动缩小并可滚动，不再溢出被裁 */
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.mainbox .colnum1 .bottom_left .table .rows .row:hover {
+  box-shadow: -10px 0px 15px #034c6a inset, 10px 0px 15px #034c6a inset;
+  cursor: pointer;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul {
+  height: 0.5rem;
+  display: flex;
+  width: 100%;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .rank {
+  width: 0.95rem;
+  color: black;
+  font-weight: 700;
+  border-bottom: 1px solid gray;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .gray {
+  background-color: gray;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .best {
+  background-color: #00a100;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .better {
+  background-color: #c3c30f;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .mild {
+  background-color: #ac6f2a;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .middle {
+  background-color: #c90d0d;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .severe {
+  background-color: #a01156;
+}
+.mainbox .colnum1 .bottom_left .table .rows ul .serious {
+  background-color: #560b17;
+}
+.mainbox .colnum1 .bottom_left .table .rows::-webkit-scrollbar {
+  width: 8px;
+  /* 调整滚动条的宽度 */
+}
+.mainbox .colnum1 .bottom_left .table .rows::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  /* 滚动条手柄的颜色 */
+}
+.mainbox .colnum2 {
+  width: 60%;
+  height: 12.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mainbox .colnum2 .context {
+  width: 100%;
+  height: 60%;
+  position: relative;
+}
+.mainbox .colnum2 .context .bg_header {
+  position: absolute;
+  height: 0.5rem;
+  width: 100%;
+  top: 0;
+  z-index: 999;
+  background: linear-gradient(to top, #22284A, #323b6c);
+  display: flex;
+  justify-content: center;
+}
+.mainbox .colnum2 .context .bg_header .bg_title {
+  margin-top: 0.05rem;
+  width: 4rem;
+  height: 0.35rem;
+  border-radius: 0.125rem;
+  background-color: #0d8bbd;
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 0.35rem;
+}
+.mainbox .colnum2 .context .bg_bottom {
+  position: absolute;
+  height: 0.5rem;
+  width: 100%;
+  bottom: 0;
+  z-index: 999;
+  background: linear-gradient(to bottom, #22284A, #323b6c);
+}
+.mainbox .colnum2 .context .map {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.mainbox .colnum2 .context .map #container {
+  width: 100%;
+  height: 7.51rem;
+}
+.mainbox .colnum2 .weather {
+  width: 100%;
+  height: 38%;
+  display: flex;
+  justify-content: space-between;
+}
+.mainbox .colnum2 .weather .temp {
+  height: 100%;
+  width: 65%;
+}
+.mainbox .colnum2 .weather .temp .chart {
+  width: 100%;
+  height: 3.8rem;
+}
+.mainbox .colnum2 .weather .pie {
+  height: 100%;
+  width: 33%;
+}
+.mainbox .colnum2 .weather .pie .chart {
+  width: 100%;
+  height: 3.8rem;
+}

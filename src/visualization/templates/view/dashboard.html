@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="全国城市空气质量监测与分析可视化平台">
+    <title>全国空气质量监测分析平台</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">AQ</div>
+            <div class="brand-text">
+                <h1>全国空气质量监测分析平台</h1>
+                <p>air_quality · HJ 633-2012 · 历史监测数据</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <div class="live-clock" title="当前时间">
+                <span class="live-dot"></span>
+                <span id="clock">--</span>
+            </div>
+            <label class="select-wrap">
+                <span>年份</span>
+                <select id="yearSelect" aria-label="选择年份"></select>
+            </label>
+            <button id="refreshBtn" class="btn btn-primary" type="button">刷新数据</button>
+            <a class="btn btn-ghost" href="/chinaMap">返回</a>
+        </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="关键指标">
+        <article class="kpi-card">
+            <div class="kpi-top"><span>年均 AQI</span><span id="kpiAqiGrade" class="mini-badge">--</span></div>
+            <div id="kpiAqi" class="kpi-value">--</div>
+            <div id="kpiAqiFoot" class="kpi-foot">加载中</div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-top"><span>优良率</span><span class="kpi-icon">%</span></div>
+            <div id="kpiGoodRate" class="kpi-value">--</div>
+            <div id="kpiGoodFoot" class="kpi-foot">AQI ≤ 100 的记录占比</div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-top"><span>覆盖城市</span><span class="kpi-icon">城</span></div>
+            <div id="kpiCities" class="kpi-value">--</div>
+            <div id="kpiCitiesFoot" class="kpi-foot">有效监测记录</div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-top"><span>数据最新</span><span class="kpi-icon">日</span></div>
+            <div id="kpiLatest" class="kpi-value kpi-value-sm">--</div>
+            <div id="kpiLatestFoot" class="kpi-foot">数据覆盖区间</div>
+        </article>
+        <article class="kpi-card">
+            <div class="kpi-top"><span>首要污染物</span><span class="kpi-icon">源</span></div>
+            <div id="kpiDominant" class="kpi-value kpi-value-sm">--</div>
+            <div id="kpiDominantFoot" class="kpi-foot">按年均浓度反算</div>
+        </article>
+    </section>
+
+    <main class="dashboard-grid">
+        <aside class="grid-column column-left">
+            <section class="panel ranking-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>省份年均空气质量</h2>
+                        <p class="panel-sub">城市年均 AQI 加权 · 点击省份下钻城市</p>
+                    </div>
+                    <div class="segmented" id="provinceOrderTabs">
+                        <button type="button" data-order="worst" class="active">污染最重</button>
+                        <button type="button" data-order="best">空气最好</button>
+                    </div>
+                </div>
+                <div id="provinceRanking" class="ranking-list" aria-live="polite"></div>
+            </section>
+
+            <section class="panel distribution-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>等级分布</h2>
+                        <p class="panel-sub">按城市日记录统计</p>
+                    </div>
+                </div>
+                <div id="distributionChart" class="chart chart-distribution"></div>
+            </section>
+        </aside>
+
+        <section class="grid-column column-center">
+            <section class="panel map-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>全国省份年均 AQI 地图</h2>
+                        <p id="mapHint" class="panel-sub">点击省份筛选城市 · 鼠标悬停查看明细</p>
+                    </div>
+                    <button id="resetProvince" class="link-btn hidden" type="button">返回全国</button>
+                </div>
+                <div id="chinaMap" class="chart chart-map"></div>
+            </section>
+
+            <section class="panel trend-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>月度走势</h2>
+                        <p class="panel-sub">全国城市日均值 · 与上年同期对比</p>
+                    </div>
+                    <div class="segmented" id="trendTabs">
+                        <button type="button" data-metric="aqi" class="active">AQI</button>
+                        <button type="button" data-metric="pm2_5">PM2.5</button>
+                        <button type="button" data-metric="pm10">PM10</button>
+                        <button type="button" data-metric="o3">O3</button>
+                    </div>
+                </div>
+                <div id="trendChart" class="chart chart-trend"></div>
+            </section>
+        </section>
+
+        <aside class="grid-column column-right">
+            <section class="panel city-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>城市详情</h2>
+                        <p id="cityScope" class="panel-sub">从榜单或地图选择城市</p>
+                    </div>
+                    <span id="cityRankChip" class="chip hidden">--</span>
+                </div>
+
+                <div id="cityEmpty" class="empty-state">
+                    <div class="empty-ring"></div>
+                    <p>点击下方城市榜单或地图省份</p>
+                    <span>查看城市年均 AQI、污染物与月度趋势</span>
+                </div>
+
+                <div id="cityContent" class="city-content hidden">
+                    <div class="city-title-row">
+                        <div>
+                            <h3 id="cityName">--</h3>
+                            <span id="cityProvince" class="chip">--</span>
+                        </div>
+                        <span id="cityGrade" class="grade-badge">--</span>
+                    </div>
+
+                    <div id="gaugeChart" class="chart chart-gauge"></div>
+
+                    <div id="cityMetrics" class="metric-grid"></div>
+
+                    <div class="city-subhead">
+                        <span>年均污染物分指数 IAQI</span>
+                        <span id="cityDominant" class="hint">--</span>
+                    </div>
+                    <div id="radarChart" class="chart chart-radar"></div>
+
+                    <div class="city-subhead">
+                        <span>月度 AQI</span>
+                        <span id="cityDiff" class="hint">--</span>
+                    </div>
+                    <div id="cityTrend" class="chart chart-city-trend"></div>
+
+                    <div id="cityLatest" class="latest-strip">--</div>
+                    <p id="cityAdvice" class="advice">--</p>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <section class="panel table-panel">
+        <div class="panel-head table-head">
+            <div>
+                <h2 id="cityTableTitle">全国城市年均空气质量榜</h2>
+                <p id="cityTableMeta" class="panel-sub">--</p>
+            </div>
+            <div class="table-tools">
+                <div class="segmented" id="cityOrderTabs">
+                    <button type="button" data-order="desc" class="active">污染最重</button>
+                    <button type="button" data-order="asc">空气最好</button>
+                </div>
+                <div class="search-wrap">
+                    <input id="citySearch" list="cityOptions" type="search"
+                           placeholder="搜索城市，如 北京" autocomplete="off">
+                    <datalist id="cityOptions"></datalist>
+                </div>
+                <button id="clearProvince" class="link-btn hidden" type="button">清除省份筛选</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table class="city-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>城市</th>
+                    <th>省份</th>
+                    <th>年均 AQI</th>
+                    <th>年均等级</th>
+                    <th>年均 PM2.5</th>
+                    <th>年均 PM10</th>
+                    <th>年均 O3</th>
+                    <th>年均排名</th>
+                </tr>
+                </thead>
+                <tbody id="cityTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>数据源：air_quality（城市日监测 / 省级日监测）</span>
+        <span id="footerMeta">--</span>
+        <span>AQI 等级依据 HJ 633-2012；历史数据仅用于分析演示</span>
+    </footer>
+</div>
+
+<div id="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loadingText">正在连接 air_quality…</p>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="/js/echarts.min.js"></script>
+<script src="/js/china.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,269 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/home/kail/software/spark-3.2.1-bin-hadoop3.2/jars/slf4j-log4j12-1.7.30.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/home/kail/software/hadoop-3.3.4/share/hadoop/common/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+2026-11-15 22:41:10,286 WARN util.Utils: Your hostname, kail-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.19.129 instead (on interface ens33)
+2026-11-15 22:41:10,288 WARN util.Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+================================================================================
+全国城市空气质量 K-Means 聚类分析
+================================================================================
+分析年度： ['2022', '2023', '2024', '2025']
+城市聚类特征： ['AQI', 'PM25_24h', 'PM10_24h', 'SO2_24h', 'NO2_24h', 'CO_24h', 'O3_8h']
+K 值范围： [2, 3, 4, 5, 6, 7, 8]
+随机种子： 42
+2026-11-15 22:41:21,227 INFO spark.SparkContext: Running Spark version 3.2.1
+2026-11-15 22:41:21,377 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-11-15 22:41:21,531 INFO resource.ResourceUtils: ==============================================================
+2026-11-15 22:41:21,532 INFO resource.ResourceUtils: No custom resources configured for spark.driver.
+2026-11-15 22:41:21,532 INFO resource.ResourceUtils: ==============================================================
+2026-11-15 22:41:21,533 INFO spark.SparkContext: Submitted application: AirQualityAnalysis_CityClustering
+2026-11-15 22:41:21,575 INFO resource.ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+2026-11-15 22:41:21,592 INFO resource.ResourceProfile: Limiting resource is cpu
+2026-11-15 22:41:21,593 INFO resource.ResourceProfileManager: Added ResourceProfile id: 0
+2026-11-15 22:41:21,703 INFO spark.SecurityManager: Changing view acls to: kail
+2026-11-15 22:41:21,703 INFO spark.SecurityManager: Changing modify acls to: kail
+2026-11-15 22:41:21,703 INFO spark.SecurityManager: Changing view acls groups to: 
+2026-11-15 22:41:21,704 INFO spark.SecurityManager: Changing modify acls groups to: 
+2026-11-15 22:41:21,704 INFO spark.SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users  with view permissions: Set(kail); groups with view permissions: Set(); users  with modify permissions: Set(kail); groups with modify permissions: Set()
+2026-11-15 22:41:22,072 INFO util.Utils: Successfully started service 'sparkDriver' on port 36931.
+2026-11-15 22:41:22,149 INFO spark.SparkEnv: Registering MapOutputTracker
+2026-11-15 22:41:22,227 INFO spark.SparkEnv: Registering BlockManagerMaster
+2026-11-15 22:41:22,301 INFO storage.BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+2026-11-15 22:41:22,302 INFO storage.BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+2026-11-15 22:41:22,320 INFO spark.SparkEnv: Registering BlockManagerMasterHeartbeat
+2026-11-15 22:41:22,387 INFO storage.DiskBlockManager: Created local directory at /tmp/blockmgr-f1a058c1-a2fc-4492-a75d-8e965d05ec7a
+2026-11-15 22:41:22,427 INFO memory.MemoryStore: MemoryStore started with capacity 366.3 MiB
+2026-11-15 22:41:22,457 INFO spark.SparkEnv: Registering OutputCommitCoordinator
+2026-11-15 22:41:22,599 INFO util.log: Logging initialized @13838ms to org.sparkproject.jetty.util.log.Slf4jLog
+2026-11-15 22:41:22,741 INFO server.Server: jetty-9.4.43.v20210629; built: 2021-06-30T11:07:22.254Z; git: 526006ecfa3af7f1a27ef3a288e2bef7ea9dd7e8; jvm 1.8.0_422-b05
+2026-11-15 22:41:22,784 INFO server.Server: Started @14024ms
+2026-11-15 22:41:22,857 INFO server.AbstractConnector: Started ServerConnector@445cb1cb{HTTP/1.1, (http/1.1)}{0.0.0.0:4040}
+2026-11-15 22:41:22,857 INFO util.Utils: Successfully started service 'SparkUI' on port 4040.
+2026-11-15 22:41:22,904 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@2f19e028{/jobs,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,907 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@28e8d253{/jobs/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,908 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@4a23233c{/jobs/job,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,913 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@1be8375a{/jobs/job/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,914 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@5408a074{/stages,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,915 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@487a4edc{/stages/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,916 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@294a47e1{/stages/stage,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,918 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@77daddde{/stages/stage/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,920 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@585ca292{/stages/pool,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,921 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@5281fb54{/stages/pool/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,922 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@6bfdeb6{/storage,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,924 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@f1ff23c{/storage/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,925 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@19925117{/storage/rdd,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,926 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@74ab7c99{/storage/rdd/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,927 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@1db7cdec{/environment,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,928 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@19a8ff1b{/environment/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,929 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@1d3442ec{/executors,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,931 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@35939e90{/executors/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,932 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@4d84cbcb{/executors/threadDump,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,935 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@60750501{/executors/threadDump/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,954 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@3f4a146a{/static,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,956 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@77992623{/,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,957 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@5fa4f8fe{/api,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,958 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@1ca06b66{/jobs/job/kill,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,960 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@3d3d281a{/stages/stage/kill,null,AVAILABLE,@Spark}
+2026-11-15 22:41:22,963 INFO ui.SparkUI: Bound SparkUI to 0.0.0.0, and started at http://192.168.19.129:4040
+2026-11-15 22:41:23,319 INFO executor.Executor: Starting executor ID driver on host 192.168.19.129
+2026-11-15 22:41:23,367 INFO util.Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37549.
+2026-11-15 22:41:23,367 INFO netty.NettyBlockTransferService: Server created on 192.168.19.129:37549
+2026-11-15 22:41:23,370 INFO storage.BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+2026-11-15 22:41:23,383 INFO storage.BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.19.129, 37549, None)
+2026-11-15 22:41:23,388 INFO storage.BlockManagerMasterEndpoint: Registering block manager 192.168.19.129:37549 with 366.3 MiB RAM, BlockManagerId(driver, 192.168.19.129, 37549, None)
+2026-11-15 22:41:23,394 INFO storage.BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.19.129, 37549, None)
+2026-11-15 22:41:23,396 INFO storage.BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.19.129, 37549, None)
+2026-11-15 22:41:23,651 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@6692bdd7{/metrics/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:24,310 INFO internal.SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+2026-11-15 22:41:24,390 INFO internal.SharedState: Warehouse path is 'file:/home/kail/桌面/spark-warehouse'.
+2026-11-15 22:41:24,425 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@33d3f8d0{/SQL,null,AVAILABLE,@Spark}
+2026-11-15 22:41:24,426 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@6eca5e3c{/SQL/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:24,428 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@65536c1{/SQL/execution,null,AVAILABLE,@Spark}
+2026-11-15 22:41:24,432 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@517a147{/SQL/execution/json,null,AVAILABLE,@Spark}
+2026-11-15 22:41:24,436 INFO handler.ContextHandler: Started o.s.j.s.ServletContextHandler@6c36f81c{/static/sql,null,AVAILABLE,@Spark}
+
+================================================================================
+第一步：读取 Hive DWS 城市月度指标数据
+================================================================================
+分析年度： ['2022', '2023', '2024', '2025']
+聚类指标： ['AQI', 'PM2.5_24h', 'PM10_24h', 'SO2_24h', 'NO2_24h', 'CO_24h', 'O3_8h']
++---------+---------------+----------+-------------+
+|indicator|city_month_rows|city_count|total_records|
++---------+---------------+----------+-------------+
+|AQI      |16376          |342       |11962632     |
+|CO_24h   |16376          |342       |11962632     |
+|NO2_24h  |16376          |342       |11962632     |
+|O3_8h    |16376          |342       |11962632     |
+|PM10_24h |16376          |342       |11962632     |
+|PM2.5_24h|16376          |342       |11962632     |
+|SO2_24h  |16376          |342       |11962632     |
++---------+---------------+----------+-------------+
+
+
+================================================================================
+第二步：构建城市级空气质量特征
+================================================================================
+城市样本数量： 342
+
+城市特征质量检查：
+AQI：缺失数量=0，负值数量=0
+PM25_24h：缺失数量=0，负值数量=0
+PM10_24h：缺失数量=0，负值数量=0
+SO2_24h：缺失数量=0，负值数量=0
+NO2_24h：缺失数量=0，负值数量=0
+CO_24h：缺失数量=0，负值数量=0
+O3_8h：缺失数量=0，负值数量=0
+
+城市特征样本：
++--------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+
+|city          |AQI               |PM25_24h          |PM10_24h          |SO2_24h           |NO2_24h           |CO_24h             |O3_8h             |
++--------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+
+|三明          |34.63425365197428 |20.89645167354752 |31.302032172401717|6.951438642091834 |17.83632653724926 |0.7743087267372655 |53.84911733995172 |
+|中卫          |79.71378214732931 |38.62466825259893 |108.8870048037134 |9.12733578575708  |22.001258153554538|0.43499390146319333|74.30428464813532 |
+|临夏回族自治州|60.980898283546445|31.286025134702214|70.99696905088622 |9.089521416721476 |20.744985895346137|0.7194893901081396 |66.29850935088109 |
+|内江          |54.92545455272669 |35.909356650942954|47.2360078794106  |7.386537391422046 |21.929103358548804|0.6222617141119515 |66.64973747407954 |
+|北海          |38.87553769438461 |22.81726660609236 |37.2767612569292  |6.659127469223576 |10.431637258976105|0.6176363310461098 |70.03145748265443 |
+|安康          |49.13508586312951 |29.353090671129088|50.11085961513311 |9.02865947186989  |16.149746613977793|0.5767000912750503 |56.816224501681404|
+|宝鸡          |71.4839312463565  |43.56728167568531 |76.50795911302563 |7.940719764579822 |26.510763079083212|0.6304489941787749 |64.741594968799   |
+|德宏州        |43.9921187232417  |26.14511001912925 |45.65094953880821 |10.946365249825455|15.613941771336817|0.6684211571908829 |52.04877785007912 |
+|新余          |49.51545464643357 |29.68201602148661 |52.52131814404867 |12.984400426515004|20.768091069170186|0.7048971353799981 |63.46318030164459 |
+|漳州          |39.8666761957205  |23.10211870404753 |39.30403259767024 |5.766628114794443 |19.35672342815481 |0.5545900537828787 |62.77620183253341 |
++--------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+
+only showing top 10 rows
+
+Parquet 保存成功： /home/kail/airdata/src/results/clustering/city_pollution_features_parquet
+CSV 保存成功： /home/kail/airdata/src/results/clustering/city_pollution_features_csv
+
+================================================================================
+第三步：特征变换与标准化
+================================================================================
+参与聚类的特征： ['AQI', 'PM25_24h', 'PM10_24h', 'SO2_24h', 'NO2_24h', 'CO_24h', 'O3_8h']
+特征变换：污染物浓度采用 log1p
+标准化方法：StandardScaler
+标准化参数：withStd=True, withMean=True
+
+================================================================================
+第四步：K 值评估
+================================================================================
+
+正在训练 K = 2
+K=2，Silhouette=0.493292，WSSSE=1530.981789
+
+正在训练 K = 3
+K=3，Silhouette=0.363753，WSSSE=1315.405288
+
+正在训练 K = 4
+K=4，Silhouette=0.322094，WSSSE=1200.570983
+
+正在训练 K = 5
+K=5，Silhouette=0.296637，WSSSE=1072.411274
+
+正在训练 K = 6
+K=6，Silhouette=0.322314，WSSSE=943.900085
+
+正在训练 K = 7
+K=7，Silhouette=0.316100，WSSSE=857.950659
+
+正在训练 K = 8
+K=8，Silhouette=0.273895，WSSSE=846.340239
+
+K 值评估结果：
++---+-------------------+------------------+
+|k  |silhouette         |wssse             |
++---+-------------------+------------------+
+|2  |0.49329247848716284|1530.9817885400107|
+|3  |0.3637532018455113 |1315.4052877665008|
+|4  |0.32209432191784276|1200.5709831969584|
+|5  |0.2966370753958541 |1072.4112744865101|
+|6  |0.32231412973289   |943.9000854644715 |
+|7  |0.3160999927963387 |857.9506591695284 |
+|8  |0.27389496267247887|846.3402388122264 |
++---+-------------------+------------------+
+
+根据轮廓系数初步选择的 K 值：2，Silhouette=0.493292
+Parquet 保存成功： /home/kail/airdata/src/results/clustering/city_clustering_evaluation_parquet
+CSV 保存成功： /home/kail/airdata/src/results/clustering/city_clustering_evaluation_csv
+
+================================================================================
+第五步：生成城市聚类结果
+================================================================================
+最终聚类数量： 2
+城市聚类分布：
++-------+----------+
+|cluster|city_count|
++-------+----------+
+|0      |150       |
+|1      |192       |
++-------+----------+
+
+城市聚类结果样本：
++------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-------+
+|city              |AQI               |PM25_24h          |PM10_24h          |SO2_24h           |NO2_24h           |CO_24h             |O3_8h             |cluster|
++------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-------+
+|七台河            |47.35940503901873 |27.747354116869975|46.0141990533462  |11.224849591756275|22.50848875602512 |0.6222011853435374 |58.603742035790376|0      |
+|三亚              |25.13225372790904 |11.365670234891311|23.120955822739443|2.872471290310689 |6.812611410855389 |0.4146736190038592 |61.87691755257818 |0      |
+|三明              |34.63425365197428 |20.89645167354752 |31.302032172401717|6.951438642091834 |17.83632653724926 |0.7743087267372655 |53.84911733995172 |0      |
+|上饶              |43.960155915695985|25.10338352425283 |45.72093725792235 |12.906925580029691|19.265081233568637|0.6527494465552933 |66.05638351892598 |0      |
+|东莞              |38.66601006855899 |20.640984422271053|37.229548748207975|7.361094437193153 |24.439127811124177|0.6722679643321209 |70.67482014852925 |0      |
+|中山              |36.64752048361579 |19.86287245996457 |34.82762655310836 |5.331112194378507 |22.157216441298864|0.5089567739709676 |67.03723645625794 |0      |
+|临沧              |39.12026397971751 |25.773913453264633|34.75262254201866 |7.231836952410178 |11.730183329803745|0.5715622324205666 |55.02969468733369 |0      |
+|丹东              |44.33281138329777 |25.516560854835234|44.37778779188965 |10.331976703272927|17.854444393674985|0.7776537054347284 |66.7106316326658  |0      |
+|丽水              |37.16493783402718 |20.53287173665537 |35.699066060506134|5.114063440190324 |17.51469469093678 |0.4604853634166923 |59.46947622985382 |0      |
+|丽江              |27.87485870137811 |13.997478795382094|22.39820788307769 |7.8488809976288785|11.982409650513848|0.5678339296972434 |74.64639664571963 |0      |
+|乌兰察布          |48.097767106229746|23.120234996695682|52.78260524567905 |13.112989295791689|20.05061912905573 |0.4829758958841034 |76.88756819657239 |0      |
+|云浮              |39.660941087639486|21.478286512969742|40.1524895069171  |10.099155862628766|21.15949916773046 |0.5867654645528423 |54.707616777790605|0      |
+|伊春              |37.28983446211806 |22.836107037762943|33.449323608265885|6.514723605381135 |12.04403008513412 |0.5732866431800945 |56.74145710484556 |0      |
+|佛山              |39.81560546218238 |22.46232635474172 |39.46121551073656 |6.657560271727029 |28.903107875412104|0.6435566214700145 |63.67145664191616 |0      |
+|佳木斯            |44.57733834896693 |27.724740351074747|40.488421532803   |6.316231488921895 |19.104886149206255|0.5296234712277811 |58.9404750201515  |0      |
+|保山              |32.182782977089104|17.432609336802727|30.13105386963018 |5.960784059158414 |8.111212159217915 |0.46517006673685   |66.78718454542214 |0      |
+|儋州              |28.297972044853353|14.681698664690247|27.030487669007776|5.513437581036189 |6.978625186572412 |0.5560381104567124 |59.51028140336664 |0      |
+|克拉玛依          |46.71027583199944 |23.317170532698984|45.56865824208654 |6.8293381286400985|17.071247831611355|0.4386260276764554 |72.22870183650608 |0      |
+|六盘水            |36.17656362024032 |21.395809810901337|32.37200955270618 |7.875182708975843 |12.735688974596993|0.6026610708704842 |69.38705060750375 |0      |
+|兴安盟            |41.60921129805398 |25.0441755985653  |41.04713042195766 |4.376925871214098 |13.47129629196516 |0.47058306238564573|64.27460700508234 |0      |
+|凉山彝族自治州    |34.78381439325299 |20.00197619993403 |32.26997516292062 |10.667367837576238|14.001862044444788|0.7289448714707873 |69.34808740677803 |0      |
+|北京              |56.70010877780253 |30.8662890161212  |59.77971500071561 |3.1139279146946577|23.661625893814335|0.5004921087702123 |69.11731343273327 |0      |
+|北海              |38.87553769438461 |22.81726660609236 |37.2767612569292  |6.659127469223576 |10.431637258976105|0.6176363310461098 |70.03145748265443 |0      |
+|南充              |54.98985952969011 |35.599402915244454|55.65131120164395 |6.457600059845656 |20.01741486902137 |0.5264757521046128 |57.86981885281075 |0      |
+|南宁              |41.53093786408143 |25.647346075842684|41.69017474497535 |7.41885625005393  |20.747236923567428|0.7240342572697447 |60.7065033322084  |0      |
+|南平              |31.311989282796745|18.28357406136216 |27.71183907005469 |5.310422277179239 |13.422268910398754|0.6172072609480622 |56.379185211632326|0      |
+|博尔塔拉蒙古自治州|51.81382588318067 |24.43672253710838 |56.972613614751246|7.853780321921918 |16.085032370543413|0.5189006073911371 |68.36709852122449 |0      |
+|厦门              |34.62168330935485 |18.585146638714345|33.49369441136587 |2.995561269784418 |19.104350502153093|0.4410119019456374 |65.96401554776972 |0      |
+|双鸭山            |44.11094342115281 |25.761876111938655|42.528975940252685|9.887452247181834 |14.716664014452864|0.49739446042310104|62.29045226387965 |0      |
+|台州              |41.181676233936   |22.98194405471962 |41.549907804058506|5.843583006141529 |18.559867694284534|0.47700556218551027|71.08822206673156 |0      |
++------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-------+
+only showing top 30 rows
+
+Parquet 保存成功： /home/kail/airdata/src/results/clustering/city_pollution_clustering_parquet
+CSV 保存成功： /home/kail/airdata/src/results/clustering/city_pollution_clustering_csv
+
+================================================================================
+第六步：生成聚类特征画像
+================================================================================
+聚类特征画像：
+2026-11-15 22:42:09,088 WARN util.package: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
++-------+----------+-----------------+-----------------+------------------+------------------+-----------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-----------------+------------------+------------------+
+|cluster|city_count|avg_AQI          |min_AQI          |max_AQI           |avg_PM25_24h      |min_PM25_24h     |max_PM25_24h      |avg_PM10_24h      |min_PM10_24h      |max_PM10_24h      |avg_SO2_24h       |min_SO2_24h       |max_SO2_24h       |avg_NO2_24h       |min_NO2_24h       |max_NO2_24h       |avg_CO_24h        |min_CO_24h         |max_CO_24h        |avg_O3_8h        |min_O3_8h         |max_O3_8h         |
++-------+----------+-----------------+-----------------+------------------+------------------+-----------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-----------------+------------------+------------------+
+|0      |150       |39.83087106519615|22.81956331543387|57.69903893459588 |21.878483490571387|5.739578312267597|35.599402915244454|38.199208097230354|10.728066533226919|67.31319587588207 |7.5677998269441815|2.872471290310689 |14.361512242762842|15.656764658835304|5.086662998273408 |32.94136296552903 |0.5587314016155024|0.28902688832876333|0.8149253635213115|65.75603767404655|41.87578726730489 |101.22274819433846|
+|1      |192       |66.18715214181718|44.70096234053191|204.11475932986727|37.53985375715438 |22.77179341473644|99.92443995978081 |74.19093700048025 |44.59517715602657 |390.36289056414046|8.963053203723323 |3.7945228861248115|30.080554302932658|24.689574433648584|13.236125394375811|37.288355282424824|0.6697480959640808|0.3957343135856791 |1.1340301677274949|74.1732511149753 |55.338006750511084|89.36427131276983 |
++-------+----------+-----------------+-----------------+------------------+------------------+-----------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+------------------+-------------------+------------------+-----------------+------------------+------------------+
+
+Parquet 保存成功： /home/kail/airdata/src/results/clustering/city_cluster_profile_parquet
+CSV 保存成功： /home/kail/airdata/src/results/clustering/city_cluster_profile_csv
+
+================================================================================
+全国城市 K-Means 聚类分析完成
+================================================================================
+城市数量： 342
+最终 K 值： 2
+
+结果文件：
+/home/kail/airdata/src/results/clustering/city_pollution_features_parquet
+/home/kail/airdata/src/results/clustering/city_pollution_features_csv
+/home/kail/airdata/src/results/clustering/city_clustering_evaluation_parquet
+/home/kail/airdata/src/results/clustering/city_clustering_evaluation_csv
+/home/kail/airdata/src/results/clustering/city_pollution_clustering_parquet
+/home/kail/airdata/src/results/clustering/city_pollution_clustering_csv
+/home/kail/airdata/src/results/clustering/city_cluster_profile_parquet
+/home/kail/airdata/src/results/clustering/city_cluster_profile_csv

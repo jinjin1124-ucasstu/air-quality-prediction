@@ -1,0 +1,313 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+/* 声明字体*/
+@font-face {
+  font-family: electronicFont;
+  src: url(/font/DS-DIGIT.TTF);
+}
+body {
+  background: url(/images/bg.png) no-repeat top center;
+  background-size: cover;
+  background-color: #050b16;
+  min-height: 100vh;
+  line-height: 1.15;
+}
+.bg {
+  top: 1.1rem;
+  /* 画布宽 22rem，居中于视口；宽屏下左右留白均衡，不再贴左 */
+  left: calc(50% - 11rem);
+  position: absolute;
+  width: 22rem;
+  height: 12rem;
+  border: 1px solid rgba(14, 253, 255, 0.4);
+  box-shadow: inset 0 0 30px #07417a;
+}
+header {
+  position: relative;
+  /* 与 .bg 内容画布同宽并居中，标题/右上角导航与面板左右边缘对齐 */
+  width: 22rem;
+  margin: 0 auto;
+}
+header .title {
+  margin-top: 0.2rem;
+  color: white;
+  text-align: center;
+  font-size: 34px;
+}
+header .btn {
+  top: 0.3rem;
+  position: absolute;
+  z-index: 1;
+  /* header 现在与面板同宽，1rem 内边距让导航贴合面板右边缘 */
+  right: 1rem;
+  font-size: 20px;
+  display: flex;
+}
+header .btn a {
+  color: #596DA2;
+  float: left;
+  display: block;
+  padding: 0 0.1875rem;
+  height: 0.5375rem;
+  text-align: center;
+  margin-right: 0.4rem;
+  cursor: pointer;
+  line-height: 0.525rem;
+  font-weight: 700;
+}
+header .btn a:hover {
+  color: #fff;
+}
+header .btn .selected {
+  color: #fff;
+}
+.small {
+  position: absolute;
+  color: #fff;
+  top: 0.2rem;
+  left: 0.2rem;
+  font-size: 20px;
+  font-weight: 700;
+}
+.mainbox {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  position: relative;
+  min-width: 0;
+  /* 宽屏下不能用固定像素卡住：.box 以它为定位基准，一旦宽度≠22rem 画布，
+     内部内容就会相对标题/外框偏左。撑满 .bg 画布即可三者同心 */
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.mainbox .box {
+  margin-top: -0.4rem;
+  width: 22rem;
+  height: 12rem;
+  position: absolute;
+}
+.mainbox h3 {
+  background: url(/images/titleioc.png) left center no-repeat;
+  text-indent: 0.5rem;
+  height: 0.5rem;
+  line-height: 0.5rem;
+  font-size: 24px;
+  width: 90%;
+  color: #fff;
+  font-weight: 100;
+  text-align: left;
+}
+.mainbox .anal {
+  display: flex;
+  /* 整体居中 + 固定间隙，替代 space-between，保证左右留白相等不歪 */
+  justify-content: center;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0;
+}
+/* ---- 污染物加权统计表（数据分析 tab） ---- */
+.mainbox .anal .stat-panel {
+  width: 14.7rem;
+  height: 11rem;
+  background: rgba(12, 16, 54, 0.55);
+  border: 1px solid rgba(14, 253, 255, 0.3);
+  padding: 0.18rem 0.28rem 0.2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mainbox .anal .stat-panel h3 {
+  background: none;
+  text-indent: 0;
+  height: auto;
+  line-height: 1.35;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.1rem;
+  flex: 0 0 auto;
+}
+.mainbox .anal .stat-panel h3 small {
+  font-size: 14px;
+  font-weight: 400;
+  color: #7fa8d8;
+  margin-left: 0.15rem;
+}
+/* ---- 图表视图 ---- */
+.mainbox .anal .stat-panel .stat-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex: 0 0 auto;
+}
+.mainbox .anal .stat-panel .stat-head h3 { width: auto; flex: 1 1 auto; }
+.mainbox .anal .stat-panel .view-switch { display: flex; gap: 6px; padding-top: 2px; }
+.mainbox .anal .stat-panel .vs-btn {
+  background: rgba(31, 34, 60, .8); color: #8fa8cc;
+  border: 1px solid rgba(14, 253, 255, .25); border-radius: 4px;
+  font-size: 13px; padding: 4px 12px; cursor: pointer; outline: none;
+  transition: all .2s;
+}
+.mainbox .anal .stat-panel .vs-btn:hover { color: #fff; border-color: rgba(14, 253, 255, .6); }
+.mainbox .anal .stat-panel .vs-btn.active {
+  color: #041022; font-weight: 700; border-color: #0efdff;
+  background: linear-gradient(90deg, #0efdff, #4aa8ff);
+}
+.mainbox .anal .stat-panel .stat-view {
+  flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column;
+}
+.mainbox .anal .stat-panel .kpi-row {
+  display: flex; gap: 0.12rem; flex: 0 0 auto; margin: 0.1rem 0 0.12rem;
+}
+.mainbox .anal .stat-panel .kpi-item {
+  flex: 1; min-width: 0; border: 1px solid rgba(14, 253, 255, .18);
+  background: linear-gradient(180deg, rgba(20, 40, 90, .55), rgba(12, 16, 54, .55));
+  border-radius: 4px; padding: 0.08rem 0.1rem; text-align: center;
+}
+.mainbox .anal .stat-panel .k-num {
+  font-size: 23px; font-weight: 700; color: #0efdff; line-height: 1.2;
+  text-shadow: 0 0 12px rgba(14, 253, 255, .35);
+}
+.mainbox .anal .stat-panel .k-num.warn { color: #ffcf6b; text-shadow: 0 0 12px rgba(255, 207, 107, .3); }
+.mainbox .anal .stat-panel .k-label { font-size: 12.5px; color: #9db8dc; margin-top: 2px; }
+.mainbox .anal .stat-panel .chart-row { display: flex; flex-direction: column; min-height: 0; }
+.mainbox .anal .stat-panel .chart-row.main { flex: 1.4; }
+.mainbox .anal .stat-panel .chart-row.sub { flex: 0.9; }
+.mainbox .anal .stat-panel .chart-title {
+  flex: 0 0 auto; font-size: 15px; font-weight: 700; color: #dbe8f8;
+  text-align: left; border-left: 3px solid #0efdff; padding-left: 0.1rem;
+}
+.mainbox .anal .stat-panel .chart-title small {
+  font-size: 12px; font-weight: 400; color: #7fa8d8; margin-left: 0.1rem;
+}
+.mainbox .anal .stat-panel .chart-row .chart { flex: 1 1 auto; min-height: 0; width: 100%; }
+/* 明细表：空间不够时表格区内部滚动，不再溢出压住底部统计说明 */
+.mainbox .anal .stat-panel .tb {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.mainbox .anal .stat-panel .tb > table {
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.mainbox .anal .stat-panel .tb > table .tb_title {
+  background: #1f223c;
+  color: #4aa8ff;
+  height: 0.52rem;
+  line-height: 0.52rem;
+  font-size: 15px;
+  font-weight: 700;
+}
+.mainbox .anal .stat-panel .tb > table .tb_title th { font-weight: 700; }
+.mainbox .anal .stat-panel .tb > table td {
+  height: 1.06rem;
+  font-size: 17px;
+  color: #e6f0ff;
+  border-bottom: 1px dashed rgba(75, 79, 108, 0.55);
+}
+.mainbox .anal .stat-panel .tb > table tr:nth-child(odd) {
+  background: rgba(31, 34, 60, 0.6);
+}
+.mainbox .anal .stat-panel .tb > table .t-name {
+  color: #0efdff;
+  font-weight: 700;
+  text-align: left;
+  padding-left: 0.12rem;
+}
+.mainbox .anal .stat-panel .tb > table .t-unit { color: #8fa8cc; font-size: 13px; }
+.mainbox .anal .stat-panel .tb > table .t-overall { color: #fff; font-weight: 700; }
+.mainbox .anal .stat-panel .tb > table .t-ratio { color: #ffcf6b; }
+.mainbox .anal .stat-panel .tb > table .tbl-err { color: #ff8f8f; font-size: 15px; }
+.mainbox .anal .stat-panel .stat-foot {
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  color: #9db8dc;
+  padding-top: 0.08rem;
+}
+.mainbox .anal .stat-panel .stat-foot b { color: #0efdff; }
+.mainbox .anal .stat-intro {
+  width: 6.2rem;
+  height: 11rem;
+  background: rgba(12, 16, 54, 0.7);
+  border: 1px solid rgba(14, 253, 255, 0.3);
+  padding: 0.22rem 0.22rem;
+  text-align: left;
+  overflow: hidden;
+}
+.mainbox .anal .stat-intro h3 {
+  background: none;
+  text-indent: 0;
+  height: auto;
+  line-height: 1.4;
+  font-size: 0.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.1rem;
+}
+.mainbox .anal .stat-intro ul li {
+  font-size: 0.29rem;
+  color: #dbe8f8;
+  line-height: 1.5;
+  text-align: justify;
+  border-bottom: 1px dashed #4b4f6c;
+  padding: 0.06rem 0;
+}
+.mainbox .anal .stat-intro ul li b { color: #0efdff; font-weight: 700; }
+.mainbox .pred {
+  clear: both;
+  padding-top: 0.2rem;
+}
+.mainbox .pred .box_bottom {
+  display: flex;
+  height: 9.5rem;
+  padding: 0 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+.mainbox .pred .box_bottom .echart {
+  width: 100%;
+  height: 100%;
+}
+.mainbox .pred .box_bottom .echart .chart {
+  width: 100%;
+  height: 9.4rem;
+}
+.tb > table {
+  width: 98%;
+  margin-left: 2%;
+  margin-top: 0.1rem;
+  color: #fff;
+  text-align: center;
+  border: none;
+  border-spacing: 0;
+}
+.tb > table .tb_title {
+  background: #1f223c;
+  color: #487bff;
+  height: 0.48rem;
+  line-height: 0.48rem;
+  font-size: 16px;
+  font-weight: 700;
+}
+.tb > table td {
+  border: none;
+  height: 0.43rem;
+}
+.tb > table tr:nth-child(odd) {
+  background: #1f223c;
+}

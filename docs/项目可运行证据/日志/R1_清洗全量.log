@@ -1,0 +1,45 @@
+===== R1 清洗全量 开始 2026-12-03 09:15:52 =====
+[2014] 读取 224 个日文件 ...
+[2014] 完成 → data/processed/china_air_2014.parquet  15,824,970 行  缺失 5.26%  插值 700,945  可疑 95
+[2015] 读取 364 个日文件 ...
+[2015] 完成 → data/processed/china_air_2015.parquet  47,562,075 行  缺失 1.27%  插值 2,485,129  可疑 1,067
+[2016] 读取 366 个日文件 ...
+[2016] 完成 → data/processed/china_air_2016.parquet  47,828,880 行  缺失 1.15%  插值 909,265  可疑 2,242
+[2017] 读取 365 个日文件 ...
+[2017] 完成 → data/processed/china_air_2017.parquet  47,961,000 行  缺失 1.18%  插值 569,764  可疑 1,464
+[2018] 读取 360 个日文件 ...
+[2018] 完成 → data/processed/china_air_2018.parquet  48,092,400 行  缺失 3.55%  插值 1,033,263  可疑 3,023
+[2019] 读取 364 个日文件 ...
+[2019] 完成 → data/processed/china_air_2019.parquet  47,566,800 行  缺失 2.01%  插值 977,043  可疑 1,139
+[2020] 读取 366 个日文件 ...
+[2020] 完成 → data/processed/china_air_2020.parquet  47,960,640 行  缺失 0.67%  插值 404,253  可疑 1,461
+[2021] 读取 365 个日文件 ...
+[2021] 完成 → data/processed/china_air_2021.parquet  48,486,600 行  缺失 0.50%  插值 318,661  可疑 4,016
+[2022] 读取 365 个日文件 ...
+[2022] 完成 → data/processed/china_air_2022.parquet  44,938,800 行  缺失 0.62%  插值 205,676  可疑 1,409
+[2023] 读取 365 个日文件 ...
+[2023] 完成 → data/processed/china_air_2023.parquet  44,938,800 行  缺失 1.78%  插值 380,763  可疑 2,887
+[2024] 读取 366 个日文件 ...
+[2024] 完成 → data/processed/china_air_2024.parquet  42,057,792 行  缺失 2.59%  插值 1,178,568  可疑 1,778
+[2025] 读取 365 个日文件 ...
+[2025] 完成 → data/processed/china_air_2025.parquet  44,544,600 行  缺失 8.80%  插值 1,879,731  可疑 2,275
+[2026] 读取 113 个日文件 ...
+[2026] 完成 → data/processed/china_air_2026.parquet  13,572,090 行  缺失 8.06%  插值 319,163  可疑 875
+
+清洗前后对比表已写入：data/processed/clean_report.csv
+年度质量报告目录：data/processed/quality
+===== R1 结束 2026-12-03 09:23:36 rc=0 =====
+--- 产出文件 ---
+27M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2014.parquet
+87M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2015.parquet
+84M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2016.parquet
+83M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2017.parquet
+83M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2018.parquet
+82M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2019.parquet
+78M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2020.parquet
+79M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2021.parquet
+71M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2022.parquet
+75M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2023.parquet
+71M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2024.parquet
+72M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2025.parquet
+22M /mnt/e/大数据项目/基于Hadoop+Spark+Hive的空气质量预测与可视化系统/data/processed/china_air_2026.parquet

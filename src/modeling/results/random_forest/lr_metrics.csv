@@ -1,0 +1,2 @@
+﻿model,reg_param,max_iter,standardization,select_rmse,test_rmse,test_mae,test_r2,train_rows,test_rows,fit_seconds
+linear_regression,1.0,200,True,13.5646,14.3606,10.0059,0.7271,11273,4068,0.9
